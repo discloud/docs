@@ -28,6 +28,14 @@ layout:
 [OpenAPI api-endpoints-pt-v2](https://raw.githubusercontent.com/discloud/apidoc/refs/heads/main/api-endpoints-pt-v2.openapi.yaml)
 {% endopenapi-operation %}
 
+{% openapi-operation spec="api-endpoints-pt-v2" path="/ws/upload" method="get" %}
+[OpenAPI api-endpoints-pt-v2](https://raw.githubusercontent.com/discloud/apidoc/refs/heads/main/api-endpoints-pt-v2.openapi.yaml)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="api-endpoints-pt-v2" path="/ws/app/{appID}/commit" method="get" %}
+[OpenAPI api-endpoints-pt-v2](https://raw.githubusercontent.com/discloud/apidoc/refs/heads/main/api-endpoints-pt-v2.openapi.yaml)
+{% endopenapi-operation %}
+
 {% openapi-operation spec="api-endpoints-pt-v2" path="/app/{appID}" method="get" %}
 [OpenAPI api-endpoints-pt-v2](https://raw.githubusercontent.com/discloud/apidoc/refs/heads/main/api-endpoints-pt-v2.openapi.yaml)
 {% endopenapi-operation %}
