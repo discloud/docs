@@ -65,20 +65,20 @@ Canceling the CDN add-on removes write quota. Plan what to do with files before 
 
 ## 🔗 Public URLs
 
-Every file lives under your account ID:
+Every file gets a public URL in this format:
 
 ```
-https://cdn.discloud.com/{yourUserId}/{relative/path}
+https://cdn.discloud.com/{id}/{relative/path}
 ```
 
 Examples:
 
-| Path in dashboard / API | Public URL                                            |
-| ----------------------- | ----------------------------------------------------- |
-| `images/logo.png`       | `https://cdn.discloud.com/{userId}/images/logo.png`   |
-| `brand/favicon.ico`     | `https://cdn.discloud.com/{userId}/brand/favicon.ico` |
+| Path in dashboard / API | Public URL                                        |
+| ----------------------- | ------------------------------------------------- |
+| `images/logo.png`       | `https://cdn.discloud.com/{id}/images/logo.png`   |
+| `brand/favicon.ico`     | `https://cdn.discloud.com/{id}/brand/favicon.ico` |
 
-You do **not** send `userId` in the upload path. Send only the relative path.
+On upload you send **only** the relative path. The `{id}` segment is part of the URL returned by the dashboard or API — **copy that URL**; do not build the prefix yourself.
 
 ***
 
