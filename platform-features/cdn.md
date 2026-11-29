@@ -65,20 +65,20 @@ Cancelar o add-on CDN remove a cota de escrita. Planeje o que fazer com os arqui
 
 ## 🔗 URLs públicas
 
-Cada arquivo fica sob o ID da sua conta:
+Cada arquivo recebe uma URL pública neste formato:
 
 ```
-https://cdn.discloud.com/{seuUserId}/{caminho/relativo}
+https://cdn.discloud.com/{id}/{caminho/relativo}
 ```
 
 Exemplos:
 
-| Path no painel / API | URL pública                                           |
-| -------------------- | ----------------------------------------------------- |
-| `images/logo.png`    | `https://cdn.discloud.com/{userId}/images/logo.png`   |
-| `brand/favicon.ico`  | `https://cdn.discloud.com/{userId}/brand/favicon.ico` |
+| Path no painel / API | URL pública                                       |
+| -------------------- | ------------------------------------------------- |
+| `images/logo.png`    | `https://cdn.discloud.com/{id}/images/logo.png`   |
+| `brand/favicon.ico`  | `https://cdn.discloud.com/{id}/brand/favicon.ico` |
 
-Você **não** envia o `userId` no path de upload. Envie só o caminho relativo.
+No upload você envia **só** o caminho relativo. O `{id}` faz parte da URL que o painel ou a API devolvem — **copie essa URL**; não monte o prefixo na mão.
 
 ***
 
