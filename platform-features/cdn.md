@@ -13,7 +13,7 @@ tags:
 
 Discloud CDN is **public file storage** for your account. You upload images, assets, documents or any static file and get a public URL on `cdn.discloud.com`.
 
-It does **not** use the RAM or disk of the bots and sites plan. Quota comes from the [CDN add-on](/broken/pages/addons-product): you pay for **stored GB**. Ingress and egress are unlimited — there is no bandwidth charge.
+It does **not** use the RAM or disk of the bots and sites plan. Quota comes from the [CDN add-on](addons.md): you pay for **stored GB**. Ingress and egress are unlimited — there is no bandwidth charge.
 
 {% hint style="info" %}
 File reads are public. Anyone with the URL can download. Do not store secrets, tokens or private backups on the CDN.
@@ -30,7 +30,7 @@ File reads are public. Anyone with the URL can download. Do not store secrets, t
 * Create / delete folders
 * See add-on usage and quota
 
-Buying and resizing quota is under **Subscription → Add-ons** (**CDN** type). Details: [Add-ons](/broken/pages/addons-product).
+Buying and resizing quota is under **Subscription → Add-ons** (**CDN** type). Details: [Add-ons](addons.md).
 
 To automate uploads and management, see the [CDN API](../api-and-sdks/api-overview/cdn.md).
 
@@ -91,24 +91,40 @@ On upload you send **only** the relative path. The `{id}` segment is part of the
 | Forbidden | `..`, `//`, spaces, accents, special characters |
 | Folders   | Max **8** levels; path ≤ **512** characters     |
 
-Valid: `logo.png`, `images/goto.png`, `a/b/c/file.webp`\
+Valid: `logo.png`, `images/goto.png`, `a/b/c/file.webp`
+
 Invalid: `/logo.png`, `../x`, `my folder/a.png`
 
 ***
 
 ## ⬆️ Upload
 
-{% tabs %}
-{% tab title="File ≤ 100 MB" %}
-Use simple upload in the dashboard (or `PUT /cdn/upload` in the API).
+You can upload in **two ways**. Both use the same quota and path rules; only the interface changes.
 
-Provide the destination **path** and the size in **bytes**. The platform checks quota before accepting the stream.
+| Way           | Where                                                              | When to use                                                                                  |
+| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| **Dashboard** | [discloud.com/dashboard](https://discloud.com/dashboard) → **CDN** | Manual use: pick a file, folders, and copy the URL in the UI                                 |
+| **API**       | `https://api.discloud.app/v2/cdn/...` with the `api-token` header  | Automation, scripts, CI/CD, or your app — see [CDN API](../api-and-sdks/api-overview/cdn.md) |
+
+{% tabs %}
+{% tab title="Via dashboard" %}
+1. Open the [Dashboard](https://discloud.com/dashboard) → **CDN**.
+2. Create folders if you want structure (`images/`, `docs/`, …).
+3. Upload the file to the desired path.
+4. Copy the public URL shown in the UI and use it in your site, bot or app.
+
+Files **≤ \~100 MB**: simple upload on the same screen.
+
+Files **> \~100 MB**: the dashboard handles the multipart flow in the UI.
 {% endtab %}
 
-{% tab title="File > 100 MB" %}
-Use the **multipart** flow (several parts). Intermediate parts are at least \~5 MB; each HTTP body is capped around \~100 MB.
+{% tab title="Via API" %}
+Use the [public CDN API](../api-and-sdks/api-overview/cdn.md) with your `api-token`.
 
-In the dashboard, large uploads are handled by the UI. In the API, see [CDN](../api-and-sdks/api-overview/cdn.md).
+* File **≤ \~100 MB**: `PUT /cdn/upload` — send `path`, `size` (bytes) and the file.
+* File **> \~100 MB**: **multipart** flow (`POST /cdn/multipart` → parts → `complete`). Intermediate parts are at least \~5 MB; each HTTP body is capped around \~100 MB.
+
+The platform checks quota before accepting the upload. The response returns the public URL — use that URL; do not build the `{id}` prefix yourself.
 {% endtab %}
 {% endtabs %}
 
@@ -120,15 +136,17 @@ In Subscription → Add-ons (or from CDN itself), enable the **CDN** add-on with
 {% endstep %}
 
 {% step %}
-**Open CDN**
+**Choose how to upload**
 
-Dashboard → **CDN**. Create folders if you want structure (`images/`, `docs/`, …).
+**Dashboard:** Dashboard → **CDN**, upload in the UI.
+
+**API:** `/v2/cdn` endpoints documented in the [CDN API](../api-and-sdks/api-overview/cdn.md).
 {% endstep %}
 
 {% step %}
-**Upload the file**
+**Use the public URL**
 
-Upload to the desired path. Copy the public URL and use it in your site, bot or app.
+After upload, copy the URL returned (dashboard or API) and use it in your site, bot or app.
 {% endstep %}
 {% endstepper %}
 
@@ -149,7 +167,7 @@ Upload to the desired path. Copy the public URL and use it in your site, bot or 
 
 ## 🚫 What CDN is not
 
-* Not the disk of your applications or [VPS](/broken/pages/vps-product).
+* Not the disk of your applications or [VPS](vps.md).
 * Not private S3 Object Storage (separate / not for purchase in the catalog).
 * Does not authenticate downloads: the URL is public.
 * Does not replace [custom domain](custom-domain.md) or site [Edge](edge.md).
@@ -158,8 +176,8 @@ Upload to the desired path. Copy the public URL and use it in your site, bot or 
 
 ## 🧭 Next steps
 
-{% content-ref url="/broken/pages/addons-product" %}
-[Broken link](/broken/pages/addons-product)
+{% content-ref url="addons.md" %}
+[addons.md](addons.md)
 {% endcontent-ref %}
 
 {% content-ref url="../api-and-sdks/api-overview/cdn.md" %}
