@@ -40,7 +40,7 @@ Cancelar para futuras renovações automáticas. Os benefícios do seu plano atu
 Cancelar antecipadamente não aciona um reembolso parcial (a menos que leis locais de consumidor exijam o contrário).
 {% endhint %}
 
-<figure><img src="../../.gitbook/assets/Website-Subscription_Cancel.png" alt="" width="515"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subscription-cancel.png" alt="" width="515"><figcaption></figcaption></figure>
 
 ***
 
@@ -48,7 +48,7 @@ Cancelar antecipadamente não aciona um reembolso parcial (a menos que leis loca
 
 Se você cancelou por engano (ou deseja continuar os benefícios), use Reativar. A renovação retoma no ritmo original.
 
-<figure><img src="../../.gitbook/assets/Website-Subscription_Reactivate.png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subscription-reactivate.png" alt="" width="563"><figcaption></figcaption></figure>
 
 | Cenário                     | Resultado                                                  |
 | --------------------------- | ---------------------------------------------------------- |

@@ -59,7 +59,7 @@ Clique em **Ver DNS** (ou equivalente) e copie o **destino CNAME** exibido no pa
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt="Painel Domínios na Discloud"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-domain-settings.png" alt="Painel Domínios na Discloud"><figcaption></figcaption></figure>
 
 ***
 
@@ -109,7 +109,7 @@ Não misture CNAME com registros **A** antigos no mesmo nome. Remova IPs legados
 
 Após o DNS propagar, abra a aplicação vinculada e acione a **Reconstrução** para que a vinculação se torne ativa.
 
-<div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Applications_Subdomain.png" alt="Lista de aplicações mostrando domínio personalizado"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Applications_Rebuild.png" alt=""><figcaption></figcaption></figure></div>
+<div data-full-width="false"><figure><img src="../.gitbook/assets/custom-domain-subdomain.png" alt="Lista de aplicações mostrando domínio personalizado"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/custom-domain-rebuild.png" alt=""><figcaption></figcaption></figure></div>
 
 ***
 
@@ -120,7 +120,7 @@ Após o DNS propagar, abra a aplicação vinculada e acione a **Reconstrução**
 * Para verificar no mundo todo: [dnschecker.org](https://dnschecker.org/) (tipo **CNAME**).
 * Se alguns locais ainda mostrarem registros antigos, aguarde e confira de novo.
 
-<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt="Verificação de propagação DNS"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-domain-dns-propagation.png" alt="Verificação de propagação DNS"><figcaption></figcaption></figure>
 
 ***
 

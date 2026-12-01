@@ -32,7 +32,7 @@ Se ainda não criou uma aplicação, clique no botão **New Application**, dê u
 {% step %}
 Na página **General Information** (aberta por padrão), copie o **Client ID**, este é o ID da Aplicação do seu bot no Discord.
 
-<figure><img src="../../.gitbook/assets/Discord-Developer-Portal_Copy-ClientID.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/discord-portal-copy-client-id.png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 

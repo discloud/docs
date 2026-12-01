@@ -20,7 +20,7 @@ Há duas coisas diferentes que decidem o que um membro consegue fazer:
 | **Plano**           | Quais recursos a conta do **dono** liberou (Console, domínio, Edge e outros). | A assinatura do dono do recurso.                  |
 | **Papel na equipe** | O que **você** pode fazer nesse recurso compartilhado.                        | O dono da equipe, ao convidar ou editar o membro. |
 
-<figure><img src="../.gitbook/assets/team-plan-and-role.png" alt="Diagrama do plano do dono e do papel do membro liberando uma ação"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/teams-plan-and-role.png" alt="Diagrama do plano do dono e do papel do membro liberando uma ação"><figcaption></figcaption></figure>
 
 Em um app compartilhado, o plano que vale para os recursos avançados é o do **dono do app**, não o seu. O seu papel só decide se você pode usar aquela tela.
 

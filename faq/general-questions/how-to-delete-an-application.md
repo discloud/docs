@@ -34,7 +34,7 @@ Abra o [Painel](https://discloud.com/dashboard). A lista de aplicações tem bus
 
 Marque a **caixa de seleção** à esquerda da aplicação. Aparece uma barra com "1 selecionado" e as ações **Iniciar**, **Parar**, **Reiniciar** e **Excluir**.
 
-<figure><img src="../../.gitbook/assets/delete-app-select.png" alt="Lista de aplicações com MeuBot selecionado e a barra de ações"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/app-delete-select.png" alt="Lista de aplicações com MeuBot selecionado e a barra de ações"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -42,7 +42,7 @@ Marque a **caixa de seleção** à esquerda da aplicação. Aparece uma barra co
 
 Na barra de ações, clique em **Excluir** (ícone de lixeira).
 
-<figure><img src="../../.gitbook/assets/delete-app-action.png" alt="Barra de ações com o botão Excluir destacado"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/app-delete-action.png" alt="Barra de ações com o botão Excluir destacado"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -50,7 +50,7 @@ Na barra de ações, clique em **Excluir** (ícone de lixeira).
 
 A janela de confirmação mostra o nome e o ID de cada aplicação. Digite **`excluir`** no campo e clique em **Excluir**, ou em **Cancelar** para desistir.
 
-<figure><img src="../../.gitbook/assets/delete-app-confirm.png" alt="Janela de confirmação pedindo para digitar excluir"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/app-delete-confirm.png" alt="Janela de confirmação pedindo para digitar excluir"><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 

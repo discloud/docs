@@ -100,7 +100,7 @@ Só continue aqui se a conta já tiver **cota livre** suficiente. O mínimo para
 
 Em **VPS**, no canto superior direito, clique em **Nova VPS**, ao lado de **Comprar recursos**. É este botão que abre a criação da máquina, não o de comprar cota.
 
-<figure><img src="../.gitbook/assets/vps-1-nova-btn.png" alt="Lista de VPS com o botão Nova VPS destacado"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vps-new-button.png" alt="Lista de VPS com o botão Nova VPS destacado"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -117,7 +117,7 @@ O painel lateral **Nova VPS** se abre. No topo aparece a **Cota da conta**, com 
 | Região              | Hoje: **América do Norte**. A criação precisa de um IP livre nessa região.                    |
 | Sistema operacional | Ubuntu e outros disponíveis no momento.                                                       |
 
-<figure><img src="../.gitbook/assets/vps-2-create-sheet.png" alt="Formulário Nova VPS com cota, nome, RAM, disco, região e sistema"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vps-create-form.png" alt="Formulário Nova VPS com cota, nome, RAM, disco, região e sistema"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

@@ -52,13 +52,13 @@ Abra o [Discloud Dashboard](https://discloud.com/dashboard).
 {% step %}
 Clique na aba `Domínios` no menu lateral da página da sua conta.
 
-<figure><img src="../../.gitbook/assets/dashboard-subdomain-tab.png" alt="Dashboard Subdomain tab"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subdomain-create-tab.png" alt="Dashboard Subdomain tab"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
 Clique no botão `+ Criar subdomínio` para criar um novo subdomínio.
 
-<figure><img src="../../.gitbook/assets/dashboard-subdomain-button.png" alt="Add Subdomain button"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subdomain-create-button.png" alt="Add Subdomain button"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

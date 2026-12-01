@@ -28,6 +28,6 @@ No menu que aparecer, clique em **Minha conta**.
 {% step %}
 Na página de informações da conta, o seu **ID** aparece logo abaixo do seu avatar.
 
-<figure><img src="../../.gitbook/assets/Dashboard-Account-ID.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/dashboard-account-id.png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}

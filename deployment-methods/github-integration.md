@@ -37,7 +37,7 @@ No [Painel da Discloud](https://discloud.com/dashboard), expanda **Configuraçõ
 
 Clique em **+ Adicionar conta ou organização** e siga o fluxo de OAuth do GitHub para autorizar a Discloud. Isso permite que a Discloud leia seus repositórios.
 
-<figure><img src="../.gitbook/assets/GitHub-Integration_Login.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/github-integration-login.png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -64,7 +64,7 @@ Você pode alterar isso a qualquer momento voltando para **Configurações > Int
 
 Acesse a página **Aplicações** no [Painel da Discloud](https://discloud.com/dashboard), clique em **+ Upload** (canto superior direito) e selecione **GitHub** como tipo de deploy.
 
-<figure><img src="../.gitbook/assets/GitHub-Integration_Upload-Menu.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/github-integration-upload-menu.png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -74,7 +74,7 @@ Acesse a página **Aplicações** no [Painel da Discloud](https://discloud.com/d
 
 **Variáveis de ambiente** - Adicione os segredos de produção pelos campos `NAME` / `value`.
 
-<figure><img src="../.gitbook/assets/GitHub-Integration_Repository-Select.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/github-integration-repository-select.png" alt=""><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 **Defina aqui seus segredos de produção, nunca no repositório.** Arquivos `.env` não devem ser commitados no GitHub. A Discloud armazena esses valores com segurança e gera um arquivo `.env` na raiz da sua aplicação em tempo de execução, mantendo-os completamente fora do repositório.
@@ -95,7 +95,7 @@ Revise suas configurações e clique em **Continuar**. A Discloud irá:
 3. Instalar dependências e executar o comando de build (se configurado)
 4. Iniciar sua aplicação
 
-<figure><img src="../.gitbook/assets/GitHub-Integration_Upload.gif" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/github-integration-upload.gif" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 

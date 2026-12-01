@@ -66,7 +66,7 @@ Complete o pagamento. Seu plano é ativado logo após a confirmação.
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../.gitbook/assets/Website-Plans.png" alt="Captura de tela da página de planos"><figcaption><p>Interface de seleção de plano.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/plans-page.png" alt="Captura de tela da página de planos"><figcaption><p>Interface de seleção de plano.</p></figcaption></figure>
 
 ***
 

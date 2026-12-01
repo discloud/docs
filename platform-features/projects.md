@@ -56,7 +56,7 @@ Dentro de um Projeto você encontra:
 | [**Variáveis de ambiente**](environment-variables.md) | Valores compartilhados pelas apps do Projeto.          |
 | [**Equipe**](teams-and-permissions.md)                | Opcional. No máximo uma por Projeto.                   |
 
-<figure><img src="../.gitbook/assets/project-structure.png" alt="Diagrama de uma equipe com acesso a um Projeto e ao que ele contém"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/projects-structure.png" alt="Diagrama de uma equipe com acesso a um Projeto e ao que ele contém"><figcaption></figcaption></figure>
 
 Sem equipe vinculada, só o dono gerencia o Projeto e o que está dentro dele.
 
