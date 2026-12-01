@@ -48,12 +48,12 @@ Usage details: [CDN](cdn.md).
 
 ### 🖥️ VPS quota (RAM + SSD)
 
-|                |                                                                             |
-| -------------- | --------------------------------------------------------------------------- |
-| Purpose        | Memory and disk reserve to create [VPS machines](../getting-started/vps.md) |
-| Unit           | GB of RAM and GB of NVMe SSD                                                |
-| Minimum / step | RAM 4 GB (steps of 4) · SSD 50 GB (steps of 50)                             |
-| Billing        | Both are bought **together**                                                |
+|                |                                                          |
+| -------------- | -------------------------------------------------------- |
+| Purpose        | Memory and disk reserve to create [VPS machines](vps.md) |
+| Unit           | GB of RAM and GB of NVMe SSD                             |
+| Minimum / step | RAM 4 GB (steps of 4) · SSD 50 GB (steps of 50)          |
+| Billing        | Both are bought **together**                             |
 
 Buying quota does **not** create a machine. Creating a machine does **not** open a new plan: it only reserves GB you already have in your quota.
 
@@ -61,7 +61,7 @@ Buying quota does **not** create a machine. Creating a machine does **not** open
 Canceling the VPS quota subscription **destroys every VPS machine** on the account.
 {% endhint %}
 
-Usage details: [VPS](../getting-started/vps.md).
+Usage details: [VPS](vps.md).
 
 ***
 

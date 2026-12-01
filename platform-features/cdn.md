@@ -167,7 +167,7 @@ After upload, copy the URL returned (dashboard or API) and use it in your site, 
 
 ## 🚫 What CDN is not
 
-* Not the disk of your applications or [VPS](../getting-started/vps.md).
+* Not the disk of your applications or [VPS](vps.md).
 * Not private storage. Don't use it for backups or sensitive files.
 * Does not authenticate downloads: the URL is public.
 * Does not replace [custom domain](custom-domain.md) or site [Edge](edge.md).
