@@ -35,7 +35,7 @@ Open the [Dashboard](https://discloud.com/dashboard). The applications list has 
 
 Check the **checkbox** on the left of the application. A bar shows up with "1 selected" and the **Start**, **Stop**, **Restart** and **Delete** actions.
 
-<figure><img src="../../.gitbook/assets/v4-delete-1-list.png" alt="Applications list with MyBot selected and the actions bar"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/delete-app-select-en.png" alt="Applications list with MyBot selected and the actions bar"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -43,7 +43,7 @@ Check the **checkbox** on the left of the application. A bar shows up with "1 se
 
 On the actions bar, click **Delete** (trash icon).
 
-<figure><img src="../../.gitbook/assets/v4-delete-2-bulk.png" alt="Actions bar with the Delete button highlighted"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/delete-app-action-en.png" alt="Actions bar with the Delete button highlighted"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -51,7 +51,7 @@ On the actions bar, click **Delete** (trash icon).
 
 The confirmation window shows the name and ID of each application. Type **`delete`** in the field and click **Delete**, or **Cancel** to back out.
 
-<figure><img src="../../.gitbook/assets/v4-delete-3-modal.png" alt="Confirmation window asking you to type delete"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/delete-app-confirm-en.png" alt="Confirmation window asking you to type delete"><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 
