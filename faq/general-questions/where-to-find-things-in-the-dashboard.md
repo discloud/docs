@@ -2,7 +2,6 @@
 description: >-
   Mapa do painel Discloud: menus laterais e caminhos para achar apps, bancos,
   domínios, VPS, CDN e configurações.
-icon: map-location-dot
 ---
 
 # Onde fica cada coisa no painel?

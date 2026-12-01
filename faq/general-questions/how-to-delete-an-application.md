@@ -2,7 +2,6 @@
 description: >-
   Exclua uma ou várias aplicações pelo painel: selecione na lista, clique em
   Excluir e confirme digitando excluir.
-icon: trash
 ---
 
 # Como excluir uma aplicação?
