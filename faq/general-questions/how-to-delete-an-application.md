@@ -1,7 +1,7 @@
 ---
 description: >-
-  Delete an application in the dash v4 dashboard: select it in AppsTable, use
-  Delete on the bulk bar, and confirm by typing delete.
+  Delete one or more applications from the dashboard: select them in the list,
+  click Delete and confirm by typing delete.
 icon: trash
 ---
 
@@ -9,49 +9,49 @@ icon: trash
 
 ## 🗑️ Overview
 
-In the [Dashboard](https://discloud.com/dashboard) (dash v4), deletion is from the **applications list** (`AppsTable`): select the app(s) and use the **bulk bar** → **Delete**.
+In the [Discloud Dashboard](https://discloud.com/dashboard), you delete applications from the **applications list**. Select the application and use **Delete** on the actions bar.
 
-You can delete **one or several** apps at once.
+You can delete **one or several** applications at once.
 
 {% hint style="danger" %}
-Deletion is **permanent and irreversible**. To confirm, the dashboard requires typing **`delete`** (in the Portuguese UI: **`excluir`**).
+Deletion is **permanent and irreversible**. To confirm, the dashboard asks you to type the word **`delete`**.
 
-In some cases [Snapshots](../../platform-features/snapshots.md) may still exist on the account — that is not a full file backup.
+In some cases there may still be [Snapshots](../../platform-features/snapshots.md) on the account. They are not a full backup of the files.
 {% endhint %}
 
 ***
 
-## 🚀 Step by step (dash v4)
+## 🚀 Step by step
 
 {% stepper %}
 {% step %}
-**Open the apps list**
+**Open the applications list**
 
-Open the [Dashboard](https://discloud.com/dashboard). The main list is the `AppsTable` (search, View, Status/Type/Language/Project filters, Upload).
+Open the [Dashboard](https://discloud.com/dashboard). The applications list has search, filters (Status, Type, Language and Project) and the **Upload** button.
 {% endstep %}
 
 {% step %}
 **Select the application**
 
-Check the **checkbox** on the left of the app. The bulk bar appears with “1 selected” and Start / Stop / Restart / **Delete**.
+Check the **checkbox** on the left of the application. A bar shows up with "1 selected" and the **Start**, **Stop**, **Restart** and **Delete** actions.
 
-<figure><img src="../../.gitbook/assets/v4-delete-1-list.png" alt="Dash v4 AppsTable with MeuBot selected and bulk bar"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/v4-delete-1-list.png" alt="Applications list with MyBot selected and the actions bar"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
 **Click Delete**
 
-On the bulk bar, click **Delete** (trash icon).
+On the actions bar, click **Delete** (trash icon).
 
-<figure><img src="../../.gitbook/assets/v4-delete-2-bulk.png" alt="Dash v4 bulk bar with Delete highlighted"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/v4-delete-2-bulk.png" alt="Actions bar with the Delete button highlighted"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
 **Confirm by typing delete**
 
-The modal lists the app name(s) and ID(s). Type **`delete`** (PT UI: **`excluir`**) and click **Delete** — or **Cancel**.
+The confirmation window shows the name and ID of each application. Type **`delete`** in the field and click **Delete**, or **Cancel** to back out.
 
-<figure><img src="../../.gitbook/assets/v4-delete-3-modal.png" alt="Dash v4 modal asking to type excluir to confirm"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/v4-delete-3-modal.png" alt="Confirmation window asking you to type delete"><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 
@@ -59,21 +59,21 @@ The modal lists the app name(s) and ID(s). Type **`delete`** (PT UI: **`excluir`
 
 ## ✅ What happens next
 
-* The dashboard deletes each selected app.
-* On success, the app disappears from the list (you stay on `/dashboard`).
-* If one fails, you get a toast; others may still have been deleted.
+* The dashboard deletes each selected application.
+* Deleted applications disappear from the list.
+* If one fails, you get a warning. The others may still have been deleted.
 
 ***
 
-## ⚠️ Before you delete
+## ⚠️ Before deleting
 
-| Situation          | What to do                                                                   |
-| ------------------ | ---------------------------------------------------------------------------- |
-| You need the files | Take a [backup](../../platform-features/backups.md) or download what matters |
-| Domain / subdomain | They are released afterward; the subdomain may show as **Free** again        |
-| Team app           | Only someone with permission can delete                                      |
-| Want history later | See [Snapshots](../../platform-features/snapshots.md)                        |
+| Situation                  | What to do                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| You need the files         | Make a [backup](../../platform-features/backups.md) or download what matters |
+| Domain or subdomain        | They are released afterwards. The subdomain may show up as **Free** again    |
+| Application from a Team    | Only members with permission can delete it                                   |
+| You want the history later | See [Snapshots](../../platform-features/snapshots.md)                        |
 
 {% hint style="info" %}
-Screenshots follow **dash v4** (`/dashboard`, `AppsTable`). You can also delete from the app overview (`/dashboard/app/{id}`) by typing the app **name** in the modal. Mockup labels are in Portuguese (PT UI copy).
+You can also delete from the application overview. In that case, the confirmation asks for the application **name**.
 {% endhint %}
