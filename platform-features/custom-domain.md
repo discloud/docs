@@ -7,15 +7,15 @@ icon: globe
 
 ## 🧭 Overview
 
-You can map your own domain (e.g. `yourdomain.com`) or a subdomain (e.g. `dash.yourdomain.com`) to an application hosted on Discloud. The platform serves traffic through your app's [Discloud subdomain](../faq/general-questions/how-to-create-a-subdomain.md) using two A records pointing to our IPv4 addresses.
+You can map your own domain (e.g. `yourdomain.com`) or a subdomain (e.g. `dash.yourdomain.com`) to an application hosted on Discloud.
+
+The current standard is a single **CNAME** record pointing to the target shown in the dashboard (usually `hosting.discloud.app`). Do **not** use **A** records / IPs anymore.
 
 {% hint style="info" %}
-**Subdomain and custom domain.** On [Platinum, Diamond and higher](https://discloud.com/plans), the site is already reachable on the [subdomain](../faq/general-questions/how-to-create-a-subdomain.md) Discloud provides (`.discloud.app`, `.discloud.dev`, and others in the future). That subdomain **stays available on Diamond** — it is not replaced by your own domain.
+**Subdomain and custom domain.** On [Platinum, Diamond and higher](https://discloud.com/plans), the site is already reachable on the [subdomain](../faq/general-questions/how-to-create-a-subdomain.md) Discloud provides (`.discloud.app`, `.discloud.dev`, and others in the future). That subdomain **stays available** — it is not replaced by your own domain.
 
 A **custom domain** is **optional**: only if you want to point _your_ domain at the application, and that requires [Diamond or higher](https://discloud.com/plans).
 {% endhint %}
-
-<figure><img src="../.gitbook/assets/custom-domain-flow.png" alt="Custom domain flow diagram"><figcaption></figcaption></figure>
 
 ***
 
@@ -38,7 +38,7 @@ A registered domain you control (Cloudflare, Hostinger, GoDaddy, Namecheap, etc.
 {% endhint %}
 
 {% hint style="success" %}
-Ability to add / modify A records
+Ability to create a **CNAME** record (or ALIAS / CNAME flattening at the apex)
 {% endhint %}
 
 ***
@@ -55,50 +55,59 @@ Click **+ Add domain** and enter your domain (e.g. `yourdomain.com`). Optionally
 {% endstep %}
 
 {% step %}
-Click **See DNS** to view the records you need to configure.
+Open **See DNS** (or equivalent) and copy the **CNAME target** shown in the panel — use that exact value.
 {% endstep %}
 {% endstepper %}
 
-<div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt=""><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Custom-Domain-DNS-A.png" alt="List of A records showing 75.2.96.173 and 99.83.186.151"><figcaption></figcaption></figure></div>
+<figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt="Discloud Domains dashboard"><figcaption></figcaption></figure>
 
 ***
 
-## ✅ Configure DNS
+## ✅ Configure DNS (CNAME)
 
-Although any DNS provider works, below are tabbed scenarios for clarity.
+Create **one** CNAME. The **Value / Target** is what the dashboard shows (common example: `hosting.discloud.app`).
 
 {% tabs %}
-{% tab title="Root Domain" %}
-**Records**
-
-| Type | Name                   | Value           |
-| ---- | ---------------------- | --------------- |
-| A    | `@` (or provider root) | `75.2.96.173`   |
-| A    | `@` (or provider root) | `99.83.186.151` |
-{% endtab %}
-
 {% tab title="Subdomain" %}
 **Example: `dash.yourdomain.com`**
 
-<table><thead><tr><th width="144">Type</th><th width="353">Name</th><th>Value</th></tr></thead><tbody><tr><td>A</td><td><code>dash</code></td><td><code>75.2.96.173</code></td></tr><tr><td>A</td><td><code>dash</code></td><td><code>99.83.186.151</code></td></tr></tbody></table>
+| Type  | Name   | Value (example)        |
+| ----- | ------ | ---------------------- |
+| CNAME | `dash` | `hosting.discloud.app` |
 
-Multiple subdomains (e.g. `api`, `app`) repeat this pattern independently.
+Repeat for other subdomains (`api`, `app`, etc.), each with the target shown in the panel.
+{% endtab %}
+
+{% tab title="Root domain (apex)" %}
+**Example: `yourdomain.com`**
+
+| Type  | Name                   | Value (example)        |
+| ----- | ---------------------- | ---------------------- |
+| CNAME | `@` (or provider root) | `hosting.discloud.app` |
+
+{% hint style="info" %}
+Not every provider allows a CNAME at the apex. On **Cloudflare**, use a CNAME on `@` (CNAME flattening). Elsewhere, use **ALIAS** / **ANAME** to the same target when available — or point `www` and redirect the apex.
+{% endhint %}
 {% endtab %}
 {% endtabs %}
 
-{% hint style="warning" %}
-#### **Cloudflare Proxy**
+{% hint style="success" %}
+#### **Cloudflare — proxy (orange cloud)**
 
-If you use **Cloudflare**, it is mandatory to disable the **Proxy** (ensure it is set to **DNS Only** / **Grey Cloud**, not the Orange one). This ensures correct SSL certificate issuance.
+If your domain’s DNS is on **Cloudflare**, you **can leave the proxy enabled** (**orange** cloud). That is compatible with Discloud custom domains.
+
+**DNS only** (grey cloud) also works if you prefer.
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/Cloudflare-Custom-Domain-DNS.png" alt="Cloudflare dashboard showing DNS Only (Grey Cloud) for A records"><figcaption></figcaption></figure>
+{% hint style="warning" %}
+Do not mix a CNAME with old **A** records on the same name. Remove legacy IPs for that hostname before publishing the CNAME.
+{% endhint %}
 
 ***
 
 ## 🔄 Rebuild the App
 
-After DNS propagates, open the linked app and trigger Rebuild so the binding becomes active.
+After DNS propagates, open the linked app and trigger **Rebuild** so the binding becomes active.
 
 <div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Applications_Subdomain.png" alt="App list showing custom domain"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Applications_Rebuild.png" alt=""><figcaption></figcaption></figure></div>
 
@@ -107,11 +116,11 @@ After DNS propagates, open the linked app and trigger Rebuild so the binding bec
 ### 📡 **DNS Propagation**
 
 * DNS changes typically propagate within a few minutes.
-* However, **TTL values** and **resolver cache** may cause some delays.
-* To verify changes worldwide, check [dnschecker.org](https://dnschecker.org/)
-* If some POPs still display old records, wait and re-check later.
+* **TTL** and resolver cache may delay the update.
+* To verify worldwide: [dnschecker.org](https://dnschecker.org/) (record type **CNAME**).
+* If some locations still show old records, wait and check again.
 
-<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt="DNS propagation check"><figcaption></figcaption></figure>
 
 ***
 
