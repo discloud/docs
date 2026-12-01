@@ -11,31 +11,31 @@ tags:
 
 ## ➕ O que é um add-on?
 
-Um **add-on** na Discloud é um recurso **aditivo** e **independente do plano** (Free, Platinum, Diamond, …).
+Um **add-on** na Discloud é um recurso **adicional** e **independente do plano**.
 
-* O **plano** define o que a conta pode fazer com bots, sites, RAM de apps, bancos gerenciados, etc.
-* O **add-on** é uma assinatura à parte: você escolhe quantos GB quer e paga por isso, em cima do plano que já tem.
+* O **plano** define o que a conta pode fazer com bots, sites, RAM das aplicações, bancos gerenciados, etc.
+* O **add-on** é uma assinatura à parte: você escolhe quantos GB quer e paga por isso, além do plano que já tem.
 
 Trocar de plano **não** inclui automaticamente a CDN nem a cota de VPS. Contratar um add-on **não** muda o plano.
 
 {% hint style="info" %}
-Hoje os add-ons compráveis são a **CDN** (armazenamento público) e a **cota VPS** (RAM + SSD para máquinas). Outros tipos podem existir no sistema, mas a compra na interface segue o que o catálogo liberar.
+Hoje os add-ons disponíveis são a **CDN** (armazenamento público) e a **cota de VPS** (RAM + SSD para máquinas).
 {% endhint %}
 
 ***
 
 ## 📍 Onde fica
 
-[Painel da Discloud](https://discloud.com/dashboard) → **Assinatura** / **Billing** → seção **Add-ons**.
+[Painel da Discloud](https://discloud.com/dashboard) → **Assinatura** → seção **Add-ons**.
 
-* A **CDN** aparece no grid de add-ons para comprar e ajustar GB.
-* A **cota VPS** (RAM + SSD) é comprada e ajustada na área **VPS → Comprar recursos** (os dois entram juntos no checkout).
+* A **CDN** aparece na lista de add-ons, onde você compra e ajusta os GB.
+* A **cota de VPS** (RAM + SSD) é comprada e ajustada em **VPS → Comprar recursos**. A RAM e o SSD entram juntos no mesmo pagamento.
 
 ***
 
 ## 📦 Add-ons disponíveis
 
-### CDN
+### ☁️ CDN
 
 |                 |                                                          |
 | --------------- | -------------------------------------------------------- |
@@ -44,54 +44,54 @@ Hoje os add-ons compráveis são a **CDN** (armazenamento público) e a **cota V
 | Mínimo / degrau | 50 GB / de 50 em 50 GB                                   |
 | Banda           | Ilimitada                                                |
 
-Detalhes de uso: [CDN](/broken/pages/cdn-product).
+Detalhes de uso: [CDN](cdn.md).
 
-### Cota VPS (RAM + SSD)
+### 🖥️ Cota de VPS (RAM + SSD)
 
-|                 |                                                                              |
-| --------------- | ---------------------------------------------------------------------------- |
-| Para que serve  | Pool de memória e disco para criar [máquinas VPS](/broken/pages/vps-product) |
-| Unidade         | GB de RAM e GB de SSD NVMe                                                   |
-| Mínimo / degrau | RAM 4 GB (passo 4) · SSD 50 GB (passo 50)                                    |
-| Cobrança        | Os dois são contratados **juntos**                                           |
+|                 |                                                                                 |
+| --------------- | ------------------------------------------------------------------------------- |
+| Para que serve  | Reserva de memória e disco para criar [máquinas VPS](../getting-started/vps.md) |
+| Unidade         | GB de RAM e GB de SSD NVMe                                                      |
+| Mínimo / degrau | RAM 4 GB (de 4 em 4) · SSD 50 GB (de 50 em 50)                                  |
+| Cobrança        | Os dois são contratados **juntos**                                              |
 
-Comprar a cota **não** cria a máquina. Criar a máquina **não** abre um plano novo: só reserva GB que você já tem no pool.
+Comprar a cota **não** cria a máquina. Criar a máquina **não** abre um plano novo: só reserva GB que você já tem na cota.
 
 {% hint style="danger" %}
-Cancelar a assinatura da cota VPS **destrói todas as máquinas VPS** da conta.
+Cancelar a assinatura da cota de VPS **destrói todas as máquinas VPS** da conta.
 {% endhint %}
 
-Detalhes: [VPS](/broken/pages/vps-product).
+Detalhes de uso: [VPS](../getting-started/vps.md).
 
 ***
 
 ## 💳 Como funciona a cobrança
 
-| Conceito     | Plano                              | Add-on                                          |
-| ------------ | ---------------------------------- | ----------------------------------------------- |
-| O que limita | Apps, sites, bancos, perks do tier | Só a cota daquele produto                       |
-| Assinatura   | Uma (plano)                        | Outra (ou itens no mesmo checkout do add-on)    |
-| Aumentar     | Upgrade de plano                   | Aumentar quantity (GB)                          |
-| Reduzir      | Downgrade (regras do plano)        | Só até o que já está **em uso**                 |
-| Cancelar     | Afeta apps/sites conforme regras   | Afeta só aquele add-on (na VPS: destrói as VMs) |
+| Conceito     | Plano                                         | Add-on                                               |
+| ------------ | --------------------------------------------- | ---------------------------------------------------- |
+| O que limita | Aplicações, sites, bancos e recursos do plano | Só a cota daquele produto                            |
+| Assinatura   | Uma (o plano)                                 | Outra, separada do plano                             |
+| Aumentar     | Upgrade de plano                              | Contratar mais GB                                    |
+| Reduzir      | Downgrade (regras do plano)                   | Só até o que já está **em uso**                      |
+| Cancelar     | Afeta aplicações e sites conforme o plano     | Afeta só aquele add-on (na VPS, destrói as máquinas) |
 
-Pró-rata e renovação seguem o fluxo de Assinatura do painel (cartão, PIX, etc., conforme disponível na conta).
-
-***
-
-## 🧭 Plano vs add-on — exemplos
-
-| Situação                                      | O que fazer                                                                                                                                     |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quer hospedar um site                         | Plano **Platinum+** (inclui o [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) Discloud — o mesmo no Diamond) — não é add-on |
-| Quer também domínio próprio no site           | **Opcional.** Plano **Diamond+** + [domínio personalizado](custom-domain.md)                                                                    |
-| Quer servir imagens estáticas com URL pública | Add-on **CDN**                                                                                                                                  |
-| Quer um Linux com root por SSH                | Add-on **cota VPS** + criar a máquina                                                                                                           |
+A renovação e os valores proporcionais seguem o fluxo de **Assinatura** do painel, com os métodos de pagamento disponíveis para a sua conta.
 
 ***
 
-## 🚫 O que add-on não faz
+## 🧭 Plano ou add-on: exemplos
 
-* Não substitui o plano (não libera sites, bancos gerenciados, Edge, etc. sozinho).
-* Não mistura cota: GB da CDN não viram RAM de bot; RAM da VPS não vira RAM de app.
-* Não é “crédito genérico”: cada add-on tem tipo e regras próprias.
+| Situação                                      | O que fazer                                                                                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quer hospedar um site                         | Plano **Platinum** ou superior, que já inclui o [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) da Discloud. Não é add-on |
+| Quer também um domínio próprio no site        | **Opcional.** Plano **Diamond** ou superior + [domínio personalizado](custom-domain.md)                                                       |
+| Quer servir imagens estáticas com URL pública | Add-on **CDN**                                                                                                                                |
+| Quer um Linux com root por SSH                | Add-on **cota de VPS** + criar a máquina                                                                                                      |
+
+***
+
+## 🚫 O que um add-on não faz
+
+* Não substitui o plano. Sozinho, não libera sites, bancos gerenciados, Edge, etc.
+* Não mistura cotas. Os GB da CDN não viram RAM de bot, e a RAM da VPS não vira RAM de aplicação.
+* Não é um crédito genérico. Cada add-on tem tipo e regras próprias.
