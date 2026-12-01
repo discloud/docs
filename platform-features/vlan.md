@@ -89,7 +89,7 @@ Se o painel e o `discloud.config` tiverem valores diferentes, vale o que foi apl
 
 ## 🧵 Regras do hostname
 
-### Aplicações
+### 📱 Aplicações
 
 | Regra      | Valor                                                                         |
 | ---------- | ----------------------------------------------------------------------------- |
@@ -100,7 +100,7 @@ Se o painel e o `discloud.config` tiverem valores diferentes, vale o que foi apl
 
 Exemplos válidos: `billing-api`, `meu_cache`, `api_interna`.
 
-### Bancos de dados (ao editar o hostname)
+### 🗄️ Bancos de dados (ao editar o hostname)
 
 | Regra       | Valor                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------- |
