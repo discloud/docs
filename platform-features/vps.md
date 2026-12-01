@@ -203,6 +203,6 @@ A VPS does **not** show up in the applications list. A Discloud site does **not*
 [addons.md](addons.md)
 {% endcontent-ref %}
 
-{% content-ref url="../faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md" %}
-[where-to-find-things-in-the-dashboard.md](../faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md)
+{% content-ref url="../faq/general-questions/where-to-find-things-in-the-dashboard.md" %}
+[where-to-find-things-in-the-dashboard.md](../faq/general-questions/where-to-find-things-in-the-dashboard.md)
 {% endcontent-ref %}

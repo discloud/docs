@@ -7,7 +7,7 @@ icon: map-location-dot
 
 # Where to find things in the dashboard?
 
-The dashboard is at [discloud.com/dashboard](https://discloud.com/dashboard). Main navigation is the **sidebar**. Some items only appear after you open an app, database, VPS, or project.
+The dashboard is at [discloud.com/dashboard](https://discloud.com/dashboard). Main navigation is the **sidebar**. Some items only appear after you open an application, database, VPS, or project.
 
 {% hint style="info" %}
 Some menus depend on your **plan** or team permission. If an item is locked or missing, check the account plan and access to that resource.
@@ -27,13 +27,11 @@ Some menus depend on your **plan** or team permission. If an item is locked or m
 | VPS       | `/dashboard/vps`       | VPS quota and machines                 |
 | CDN       | `/dashboard/cdn`       | Public CDN files                       |
 
-Storage may appear in the sidebar but is not available yet.
-
 ***
 
 ## 📱 Inside an application
 
-Open an app from the list (or `/dashboard/app/{id}`). The sidebar then shows **that app’s** menu:
+Open an application from the list (or `/dashboard/app/{id}`). The sidebar then shows **that application's** menu:
 
 | Item                  | Path                               |
 | --------------------- | ---------------------------------- |
@@ -49,7 +47,7 @@ Open an app from the list (or `/dashboard/app/{id}`). The sidebar then shows **t
 | Edge                  | `/dashboard/app/{id}/edge` (sites) |
 | Settings              | `/dashboard/app/{id}/settings`     |
 
-Use the back link at the top of the app sidebar to return to the apps list.
+Use the back link at the top of the sidebar to return to the applications list.
 
 ***
 
@@ -106,26 +104,26 @@ Create a new database: `/dashboard/databases/create`.
 
 ## ⚙️ Account, team, and integrations
 
-| Item                   | Where                                      |
-| ---------------------- | ------------------------------------------ |
-| Teams                  | `/dashboard/teams`                         |
-| GitHub                 | `/dashboard/github`                        |
-| Account / profile      | user menu → Account (`/dashboard/account`) |
-| Subscription / billing | user menu → Billing (`/dashboard/billing`) |
+| Item              | Where                                      |
+| ----------------- | ------------------------------------------ |
+| Teams             | `/dashboard/teams`                         |
+| GitHub            | `/dashboard/github`                        |
+| Account / profile | user menu → Account (`/dashboard/account`) |
+| Subscription      | user menu → Billing (`/dashboard/billing`) |
 
 ***
 
 ## 🔎 Useful shortcuts
 
-| I want to…                 | Go to                                                        |
-| -------------------------- | ------------------------------------------------------------ |
-| Delete or restart an app   | **Apps** list (`/dashboard`) — select and use the action bar |
-| Subdomain or custom domain | **Domains**                                                  |
-| API token                  | **API Keys** (tools)                                         |
-| Env vars for all apps      | **Global env** (tools) or each app’s env                     |
-| Public static files        | **CDN**                                                      |
-| Linux server with SSH      | **VPS**                                                      |
+| I want to…                       | Go to                                                        |
+| -------------------------------- | ------------------------------------------------------------ |
+| Delete or restart an application | **Apps** list (`/dashboard`). Select and use the actions bar |
+| Subdomain or custom domain       | **Domains**                                                  |
+| API token                        | **API Keys** (tools)                                         |
+| Variables for all applications   | **Global env** (tools) or each application's variables       |
+| Public static files              | **CDN**                                                      |
+| Linux server with SSH            | **VPS**                                                      |
 
-{% content-ref url="../general-questions/how-to-delete-an-application.md" %}
-[how-to-delete-an-application.md](../general-questions/how-to-delete-an-application.md)
+{% content-ref url="how-to-delete-an-application.md" %}
+[how-to-delete-an-application.md](how-to-delete-an-application.md)
 {% endcontent-ref %}

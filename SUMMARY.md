@@ -116,13 +116,13 @@
   * [How do I protect my tokens?](faq/general-questions/how-to-protect-my-tokens.md)
   * [How do I shard my bot?](faq/general-questions/how-to-shard-my-bot.md)
   * [How to delete an application?](faq/general-questions/how-to-delete-an-application.md)
+  * [Where to find things in the dashboard?](faq/general-questions/where-to-find-things-in-the-dashboard.md)
 * [Troubleshooting Solutions](faq/troubleshooting-solutions/README.md)
   * [Diagnosing Offline Applications](faq/troubleshooting-solutions/diagnosing-offline-applications.md)
   * [Why isn't my bot responding?](faq/troubleshooting-solutions/bot-not-responding.md)
   * [Bot Too Heavy](faq/troubleshooting-solutions/bot-too-heavy.md)
   * [Why won't my dependencies install?](faq/troubleshooting-solutions/dependencies-not-installing.md)
   * [Why can't I access my website?](faq/troubleshooting-solutions/why-cant-i-access-my-website.md)
-  * [Where to find things in the dashboard?](faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md)
 
 ## About
 
