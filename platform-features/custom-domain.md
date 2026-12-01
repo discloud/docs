@@ -7,15 +7,15 @@ icon: globe
 
 ## 🧭 Visão Geral
 
-Você pode mapear seu próprio domínio (ex. `seudominio.com`) ou um subdomínio (ex. `dash.seudominio.com`) para uma aplicação hospedada na Discloud. A plataforma serve o tráfego através do [subdomínio Discloud](../faq/general-questions/how-to-create-a-subdomain.md) da sua aplicação usando dois registros A apontando para nossos endereços IPv4.
+Você pode mapear seu próprio domínio (ex. `seudominio.com`) ou um subdomínio (ex. `dash.seudominio.com`) para uma aplicação hospedada na Discloud.
+
+O padrão atual é um único registro **CNAME** apontando para o destino que o painel mostra (em geral `hosting.discloud.app`). Não use mais registros **A** / IPs.
 
 {% hint style="info" %}
-**Subdomínio e domínio personalizado.** Em [Platinum, Diamond e superiores](https://discloud.com/plans), o site já fica acessível pelo [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) que a Discloud fornece (`.discloud.app`, `.discloud.dev` e outros no futuro). Esse subdomínio **continua disponível no Diamond** — não é trocado pelo domínio próprio.
+**Subdomínio e domínio personalizado.** Em [Platinum, Diamond e superiores](https://discloud.com/plans), o site já fica acessível pelo [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) que a Discloud fornece (`.discloud.app`, `.discloud.dev` e outros no futuro). Esse subdomínio **continua disponível** — não é trocado pelo domínio próprio.
 
 O **domínio personalizado** é **opcional**: só quem quiser apontar o _seu_ domínio para a aplicação precisa dele, e isso exige [Diamond ou superior](https://discloud.com/plans).
 {% endhint %}
-
-<figure><img src="../.gitbook/assets/custom-domain-flow.png" alt="Diagrama de fluxo do domínio personalizado"><figcaption></figcaption></figure>
 
 ***
 
@@ -38,7 +38,7 @@ Um domínio registrado que você controla (Cloudflare, Hostinger, GoDaddy, Namec
 {% endhint %}
 
 {% hint style="success" %}
-Capacidade de adicionar / modificar registros A
+Capacidade de criar um registro **CNAME** (ou ALIAS / CNAME flattening no apex)
 {% endhint %}
 
 ***
@@ -55,50 +55,59 @@ Clique em **+ Adicionar domínio** e digite seu domínio (ex. `seudominio.com`).
 {% endstep %}
 
 {% step %}
-Clique em **Ver DNS** para visualizar os registros que precisa configurar.
+Clique em **Ver DNS** (ou equivalente) e copie o **destino CNAME** exibido no painel — use exatamente esse valor.
 {% endstep %}
 {% endstepper %}
 
-<div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt=""><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Custom-Domain-DNS-A.png" alt="Lista de registros A mostrando 75.2.96.173 e 99.83.186.151"><figcaption></figcaption></figure></div>
+<figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt="Painel Domínios na Discloud"><figcaption></figcaption></figure>
 
 ***
 
-## ✅ Configurar DNS
+## ✅ Configurar DNS (CNAME)
 
-Embora qualquer provedor de DNS funcione, abaixo estão cenários com abas para clareza.
+Crie **um** CNAME. O **Valor / Destino** é o que o painel mostra (exemplo comum: `hosting.discloud.app`).
 
 {% tabs %}
-{% tab title="Domínio Raiz" %}
-**Registros**
-
-| Tipo | Nome                      | Valor           |
-| ---- | ------------------------- | --------------- |
-| A    | `@` (ou raiz do provedor) | `75.2.96.173`   |
-| A    | `@` (ou raiz do provedor) | `99.83.186.151` |
-{% endtab %}
-
 {% tab title="Subdomínio" %}
 **Exemplo: `dash.seudominio.com`**
 
-<table><thead><tr><th width="169">Tipo</th><th width="383">Nome</th><th>Valor</th></tr></thead><tbody><tr><td>A</td><td><code>dash</code></td><td><code>75.2.96.173</code></td></tr><tr><td>A</td><td><code>dash</code></td><td><code>99.83.186.151</code></td></tr></tbody></table>
+| Tipo  | Nome   | Valor (exemplo)        |
+| ----- | ------ | ---------------------- |
+| CNAME | `dash` | `hosting.discloud.app` |
 
-Múltiplos subdomínios (ex. `api`, `app`) repetem este padrão independentemente.
+Repita o padrão para outros subdomínios (`api`, `app`, etc.), cada um com o destino indicado no painel.
+{% endtab %}
+
+{% tab title="Domínio raiz (apex)" %}
+**Exemplo: `seudominio.com`**
+
+| Tipo  | Nome                      | Valor (exemplo)        |
+| ----- | ------------------------- | ---------------------- |
+| CNAME | `@` (ou raiz do provedor) | `hosting.discloud.app` |
+
+{% hint style="info" %}
+Nem todo provedor aceita CNAME na raiz. Na **Cloudflare**, use CNAME em `@` (CNAME flattening). Em outros DNS, use **ALIAS** / **ANAME** para o mesmo destino, se disponível — ou aponte um subdomínio (`www`) e redirecione o apex.
+{% endhint %}
 {% endtab %}
 {% endtabs %}
 
-{% hint style="warning" %}
-#### **Proxy do Cloudflare**
+{% hint style="success" %}
+#### **Cloudflare — proxy (nuvem laranja)**
 
-Se você usar **Cloudflare**, é obrigatório desabilitar o **Proxy** (certifique-se de que está definido como **DNS Only** / **Nuvem Cinza**, não a Laranja). Isso garante a emissão correta do certificado SSL.
+Se o DNS do seu domínio estiver na **Cloudflare**, você **pode deixar o proxy ativado** (nuvem **laranja**). Isso é compatível com o domínio personalizado da Discloud.
+
+Também funciona em **DNS only** (nuvem cinza), se preferir.
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/Cloudflare-Custom-Domain-DNS.png" alt=""><figcaption></figcaption></figure>
+{% hint style="warning" %}
+Não misture CNAME com registros **A** antigos no mesmo nome. Remova IPs legados (`75.x` / `99.x` etc.) desse hostname antes de publicar o CNAME.
+{% endhint %}
 
 ***
 
 ## 🔄 Reconstruir a Aplicação
 
-Após o DNS propagar, abra a aplicação vinculada e acione a Reconstrução para que a vinculação se torne ativa.
+Após o DNS propagar, abra a aplicação vinculada e acione a **Reconstrução** para que a vinculação se torne ativa.
 
 <div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Applications_Subdomain.png" alt="Lista de aplicações mostrando domínio personalizado"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Applications_Rebuild.png" alt=""><figcaption></figcaption></figure></div>
 
@@ -107,11 +116,11 @@ Após o DNS propagar, abra a aplicação vinculada e acione a Reconstrução par
 ### 📡 **Propagação DNS**
 
 * Mudanças de DNS normalmente se propagam em alguns minutos.
-* No entanto, **valores TTL** e **cache do resolvedor** podem causar alguns atrasos.
-* Para verificar as mudanças em todo o mundo, confira [dnschecker.org](https://dnschecker.org/)
-* Se alguns POPs ainda exibirem registros antigos, aguarde e verifique novamente mais tarde.
+* **TTL** e cache do resolvedor podem atrasar a atualização.
+* Para verificar no mundo todo: [dnschecker.org](https://dnschecker.org/) (tipo **CNAME**).
+* Se alguns locais ainda mostrarem registros antigos, aguarde e confira de novo.
 
-<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt="Verificação de propagação DNS"><figcaption></figcaption></figure>
 
 ***
 
