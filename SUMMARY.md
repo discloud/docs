@@ -11,7 +11,6 @@
 * [Frameworks](getting-started/frameworks/README.md)
   * [Next.js](getting-started/frameworks/nextjs.md)
   * [NestJS](getting-started/frameworks/nestjs.md)
-* [VPS](getting-started/vps.md)
 * [Lavalink](getting-started/lavalink.md)
 * [Migrar de Outra Hospedagem](getting-started/migrating-from-another-host.md)
 

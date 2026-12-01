@@ -48,12 +48,12 @@ Detalhes de uso: [CDN](cdn.md).
 
 ### 🖥️ Cota de VPS (RAM + SSD)
 
-|                 |                                                                                 |
-| --------------- | ------------------------------------------------------------------------------- |
-| Para que serve  | Reserva de memória e disco para criar [máquinas VPS](../getting-started/vps.md) |
-| Unidade         | GB de RAM e GB de SSD NVMe                                                      |
-| Mínimo / degrau | RAM 4 GB (de 4 em 4) · SSD 50 GB (de 50 em 50)                                  |
-| Cobrança        | Os dois são contratados **juntos**                                              |
+|                 |                                                              |
+| --------------- | ------------------------------------------------------------ |
+| Para que serve  | Reserva de memória e disco para criar [máquinas VPS](vps.md) |
+| Unidade         | GB de RAM e GB de SSD NVMe                                   |
+| Mínimo / degrau | RAM 4 GB (de 4 em 4) · SSD 50 GB (de 50 em 50)               |
+| Cobrança        | Os dois são contratados **juntos**                           |
 
 Comprar a cota **não** cria a máquina. Criar a máquina **não** abre um plano novo: só reserva GB que você já tem na cota.
 
@@ -61,7 +61,7 @@ Comprar a cota **não** cria a máquina. Criar a máquina **não** abre um plano
 Cancelar a assinatura da cota de VPS **destrói todas as máquinas VPS** da conta.
 {% endhint %}
 
-Detalhes de uso: [VPS](../getting-started/vps.md).
+Detalhes de uso: [VPS](vps.md).
 
 ***
 

@@ -167,7 +167,7 @@ Depois do envio, copie a URL retornada (painel ou API) e use no site, bot ou app
 
 ## 🚫 O que a CDN não é
 
-* Não é o disco das suas aplicações nem da [VPS](../getting-started/vps.md).
+* Não é o disco das suas aplicações nem da [VPS](vps.md).
 * Não é um armazenamento privado. Não use para backups nem arquivos sensíveis.
 * Não autentica download: a URL é pública.
 * Não substitui [domínio personalizado](custom-domain.md) nem o [Edge](edge.md) do site.
