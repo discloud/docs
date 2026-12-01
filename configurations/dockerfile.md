@@ -1,5 +1,5 @@
 ---
-description: How to create a Dockerfile compatible with Discloud
+description: How to create a Dockerfile compatible with Discloud.
 icon: docker
 ---
 
@@ -174,7 +174,7 @@ The volume is **not** where the code that will run should live. It is where the 
 | **With the app running**                        | What the app **creates or saves** there **persists**. |
 
 {% hint style="danger" %}
-`COPY index.js /home/discloud/` in the Dockerfile **does not** make `index.js` exist at startup. Code in the image (e.g. `/app`); volume only for data.
+`COPY index.js /home/discloud/` in the Dockerfile **does not** make `index.js` exist at startup. Code in the image (e.g. `/app`). Volume only for data.
 {% endhint %}
 
 Separation example:
@@ -277,10 +277,10 @@ CMD ["python", "bot.py"]
 | Problem                               | Likely cause                             | Fix                                                                    |
 | ------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------- |
 | App did not enter the Dockerfile flow | Wrong or missing `MAIN`                  | `MAIN=Dockerfile` in `discloud.config` (or select it in the dashboard) |
-| Site does not open                    | Not listening on public port 8080        | Listen on `0.0.0.0:8080`; another port does not reach the domain       |
+| Site does not open                    | Not listening on public port 8080        | Listen on `0.0.0.0:8080`. Another port does not reach the domain       |
 | Permission denied                     | Code folder or volume not owned by 1000  | `chown` + `COPY --chown=1000:1000` + `USER 1000`                       |
 | App crashes on start                  | Invalid `CMD`/`ENTRYPOINT` or wrong path | Command pointing to the code in the image                              |
-| `COPY` file “vanished”                | It went to `/home/discloud` at build     | Code in the image; volume only for runtime data                        |
+| `COPY` file “vanished”                | It went to `/home/discloud` at build     | Code in the image. Volume only for runtime data                        |
 | Lost data after rebuild               | Saved outside the volume                 | Write to `/home/discloud` while the app is running                     |
 
 ***
@@ -290,7 +290,7 @@ CMD ["python", "bot.py"]
 * Do not use `MAIN=index.js` (or another file) if you want the Dockerfile flow.
 * Do not put the executable code in `/home/discloud` in the Dockerfile.
 * Do not expect a build-time `COPY` into the volume to appear at startup.
-* Do not use a public site port other than **8080**. Only 8080 goes to the subdomain/domain; other ports stay internal only (VLAN, if enabled).
+* Do not use a public site port other than **8080**. Only 8080 goes to the subdomain/domain. Other ports stay internal only (VLAN, if enabled).
 * Do not run as root: the runtime forces UID **1000**.
 * Dockerfile apps **do not migrate automatically** between clusters. To change cluster/Project, remove the app and host it again.
 
@@ -303,4 +303,4 @@ CMD ["python", "bot.py"]
 3. UID **1000** + 1000 permission on the code folder **and** the volume
 4. Sites on public port **8080** (the only one exposed to the domain)
 5. Code in the image (e.g. `/app`), **never** in the volume
-6. Volume `/home/discloud` = where the app **saves** what must live on; what goes there at build time **does not stick**
+6. Volume `/home/discloud` = where the app **saves** what must live on. What goes there at build time **does not stick**
