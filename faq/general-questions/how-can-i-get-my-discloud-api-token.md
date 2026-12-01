@@ -29,7 +29,7 @@ Open the Dashboard: [https://discloud.com/dashboard](https://discloud.com/dashbo
 {% step %}
 In the left sidebar, expand **Tools** and click **API keys**.
 
-<figure><img src="../../.gitbook/assets/Dashboard-API.png" alt="Dashboard API keys page"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/dashboard-api-token.png" alt="Dashboard API keys page"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

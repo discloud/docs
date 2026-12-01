@@ -32,7 +32,7 @@ If you haven't created an application yet, click the **New Application** button,
 {% step %}
 On the **General Information** page (opened by default), copy the **Client ID**, this is your Discord Application ID.
 
-![](../../.gitbook/assets/Discord-Developer-Portal_Copy-ClientID.png)
+![](../../.gitbook/assets/discord-portal-copy-client-id.png)
 {% endstep %}
 {% endstepper %}
 

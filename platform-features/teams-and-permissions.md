@@ -20,7 +20,7 @@ Two different things decide what a member can do:
 | **Plan**      | Which features the **owner's** account has unlocked (Console, domain, Edge and others). | The subscription of the resource owner.              |
 | **Team role** | What **you** can do on that shared resource.                                            | The Team Owner, when inviting or editing the member. |
 
-<figure><img src="../.gitbook/assets/team-plan-and-role.png" alt="Diagram of the owner plan and member role allowing an action"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/teams-plan-and-role.png" alt="Diagram of the owner plan and member role allowing an action"><figcaption></figcaption></figure>
 
 On a shared app, the plan that counts for advanced features is the **app owner's**, not yours. Your role only decides whether you can use that screen.
 

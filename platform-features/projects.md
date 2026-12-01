@@ -56,7 +56,7 @@ Inside a Project you will find:
 | [**Environment variables**](environment-variables.md) | Values shared by the Project's apps.               |
 | [**Team**](teams-and-permissions.md)                  | Optional. At most one per Project.                 |
 
-<figure><img src="../.gitbook/assets/project-structure.png" alt="Diagram of a Team with access to a Project and what it contains"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/projects-structure.png" alt="Diagram of a Team with access to a Project and what it contains"><figcaption></figcaption></figure>
 
 Without a linked Team, only the owner manages the Project and everything in it.
 

@@ -66,7 +66,7 @@ Complete payment. Your plan activates shortly after confirmation.
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../.gitbook/assets/Website-Plans.png" alt="Plans page screenshot"><figcaption><p>Plan selection interface.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/plans-page.png" alt="Plans page screenshot"><figcaption><p>Plan selection interface.</p></figcaption></figure>
 
 ***
 

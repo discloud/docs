@@ -59,7 +59,7 @@ Open **See DNS** (or equivalent) and copy the **CNAME target** shown in the pane
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../.gitbook/assets/Website-Custom-Domain.png" alt="Discloud Domains dashboard"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-domain-settings.png" alt="Discloud Domains dashboard"><figcaption></figcaption></figure>
 
 ***
 
@@ -109,7 +109,7 @@ Do not mix a CNAME with old **A** records on the same name. Remove legacy IPs fo
 
 After DNS propagates, open the linked app and trigger **Rebuild** so the binding becomes active.
 
-<div data-full-width="false"><figure><img src="../.gitbook/assets/Website-Applications_Subdomain.png" alt="App list showing custom domain"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/Website-Applications_Rebuild.png" alt=""><figcaption></figcaption></figure></div>
+<div data-full-width="false"><figure><img src="../.gitbook/assets/custom-domain-subdomain.png" alt="App list showing custom domain"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/custom-domain-rebuild.png" alt=""><figcaption></figcaption></figure></div>
 
 ***
 
@@ -120,7 +120,7 @@ After DNS propagates, open the linked app and trigger **Rebuild** so the binding
 * To verify worldwide: [dnschecker.org](https://dnschecker.org/) (record type **CNAME**).
 * If some locations still show old records, wait and check again.
 
-<figure><img src="../.gitbook/assets/dns-check-propagation.png" alt="DNS propagation check"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/custom-domain-dns-propagation.png" alt="DNS propagation check"><figcaption></figcaption></figure>
 
 ***
 

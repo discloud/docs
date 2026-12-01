@@ -2,7 +2,7 @@
 description: Learn what the Discloud Account ID is and where to find it on the Dashboard.
 ---
 
-# How can I get my Discloud Account ID?
+# How can I get my Discloud account ID?
 
 ### 🪪 What is the Discloud Account ID?
 
@@ -28,6 +28,6 @@ In the menu that appears, click **My account**.
 {% step %}
 On the account information page, your **ID** appears just below your avatar.
 
-<figure><img src="../../.gitbook/assets/Dashboard-Account-ID.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/dashboard-account-id.png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}

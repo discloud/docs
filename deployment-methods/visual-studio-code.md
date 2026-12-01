@@ -37,7 +37,7 @@ Click on the **Discloud Extension Tab** in the **VSCode sidebar**.
 {% step %}
 Click **"Submit your Discloud token"** and enter your [**Discloud API Token**](../faq/general-questions/how-can-i-get-my-discloud-api-token.md).
 
-<figure><img src="../.gitbook/assets/VSCode-Extension_Login.gif" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vscode-extension-login.gif" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -64,7 +64,7 @@ Preparing your project.
 {% step %}
 Uploading your application.
 
-<figure><img src="../.gitbook/assets/VSCode-Extension_Upload.gif" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vscode-extension-upload.gif" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 

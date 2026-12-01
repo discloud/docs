@@ -100,7 +100,7 @@ Only continue here if the account already has enough **free quota**. The minimum
 
 On **VPS**, in the top right corner, click **New VPS**, next to **Buy resources**. This is the button that opens machine creation, not the quota purchase.
 
-<figure><img src="../.gitbook/assets/vps-1-nova-btn-en.png" alt="VPS list with the New VPS button highlighted"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vps-new-button.png" alt="VPS list with the New VPS button highlighted"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -117,7 +117,7 @@ The **New VPS** side panel opens. At the top you see the **Account quota**, with
 | Region               | Currently: **North America**. Creation needs a free IP in that region.                          |
 | Operating system     | Ubuntu and others available at the moment.                                                      |
 
-<figure><img src="../.gitbook/assets/vps-2-create-sheet-en.png" alt="New VPS form with quota, name, RAM, disk, region and OS"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/vps-create-form.png" alt="New VPS form with quota, name, RAM, disk, region and OS"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

@@ -40,7 +40,7 @@ Canceling stops future automatic renewals. Your current plan benefits remain unt
 Canceling early does not trigger a partial refund (unless local consumer laws mandate otherwise).
 {% endhint %}
 
-<figure><img src="../../.gitbook/assets/Website-Subscription_Cancel.png" alt="" width="515"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subscription-cancel.png" alt="" width="515"><figcaption></figcaption></figure>
 
 ***
 
@@ -48,7 +48,7 @@ Canceling early does not trigger a partial refund (unless local consumer laws ma
 
 If you canceled by mistake (or wish to continue benefits), use Reactivate. Renewal resumes on the original cadence.
 
-<figure><img src="../../.gitbook/assets/Website-Subscription_Reactivate.png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/subscription-reactivate.png" alt="" width="563"><figcaption></figcaption></figure>
 
 | Scenario                 | Outcome                                     |
 | ------------------------ | ------------------------------------------- |
