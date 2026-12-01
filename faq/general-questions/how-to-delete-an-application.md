@@ -2,7 +2,6 @@
 description: >-
   Delete one or more applications from the dashboard: select them in the list,
   click Delete and confirm by typing delete.
-icon: trash
 ---
 
 # How to delete an application?

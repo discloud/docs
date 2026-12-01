@@ -2,7 +2,6 @@
 description: >-
   Map of the Discloud dashboard: sidebar menus and paths to find apps,
   databases, domains, VPS, CDN, and settings.
-icon: map-location-dot
 ---
 
 # Where to find things in the dashboard?
