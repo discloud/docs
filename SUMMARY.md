@@ -116,13 +116,13 @@
   * [Como proteger meus tokens?](faq/general-questions/how-to-protect-my-tokens.md)
   * [Como fazer sharding do meu bot?](faq/general-questions/how-to-shard-my-bot.md)
   * [Como excluir uma aplicação?](faq/general-questions/how-to-delete-an-application.md)
+  * [Onde fica cada coisa no painel?](faq/general-questions/where-to-find-things-in-the-dashboard.md)
 * [Soluções de Problemas](faq/troubleshooting-solutions/README.md)
   * [Diagnosticando Aplicações Offline](faq/troubleshooting-solutions/diagnosing-offline-applications.md)
   * [Por que meu bot não responde?](faq/troubleshooting-solutions/bot-not-responding.md)
   * [Bot Muito Pesado](faq/troubleshooting-solutions/bot-too-heavy.md)
   * [Por que as dependências não instalam?](faq/troubleshooting-solutions/dependencies-not-installing.md)
   * [Por que não consigo acessar meu site?](faq/troubleshooting-solutions/why-cant-i-access-my-website.md)
-  * [Onde fica cada coisa no painel?](faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md)
 
 ## Sobre <a href="#about" id="about"></a>
 

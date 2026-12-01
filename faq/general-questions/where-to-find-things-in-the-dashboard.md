@@ -7,7 +7,7 @@ icon: map-location-dot
 
 # Onde fica cada coisa no painel?
 
-O painel fica em [discloud.com/dashboard](https://discloud.com/dashboard). A navegação principal é a **barra lateral** (sidebar). Alguns itens só aparecem depois que você abre um app, um banco, um VPS ou um projeto.
+O painel fica em [discloud.com/dashboard](https://discloud.com/dashboard). A navegação principal é a **barra lateral**. Alguns itens só aparecem depois que você abre uma aplicação, um banco de dados, uma VPS ou um projeto.
 
 {% hint style="info" %}
 Alguns menus dependem do **plano** ou de permissão em equipe. Se um item estiver bloqueado ou sumir, confira o plano da conta e o acesso ao recurso.
@@ -15,25 +15,23 @@ Alguns menus dependem do **plano** ou de permissão em equipe. Se um item estive
 
 ***
 
-## 📌 Menu principal (sempre na sidebar)
+## 📌 Menu principal (sempre na barra lateral)
 
 | Onde            | Caminho                | O que é                                      |
 | --------------- | ---------------------- | -------------------------------------------- |
 | Overview        | `/dashboard/overview`  | Resumo da conta                              |
 | Projetos        | `/dashboard/projects`  | Agrupar apps e bancos                        |
 | Apps            | `/dashboard`           | Lista de aplicações                          |
-| Bancos de dados | `/dashboard/databases` | Databases gerenciados                        |
+| Bancos de dados | `/dashboard/databases` | Bancos de dados gerenciados                  |
 | Domínios        | `/dashboard/domains`   | Subdomínios Discloud e domínio personalizado |
 | VPS             | `/dashboard/vps`       | Cota e máquinas VPS                          |
 | CDN             | `/dashboard/cdn`       | Arquivos públicos na CDN                     |
-
-Storage pode aparecer na sidebar, mas ainda não está disponível para uso.
 
 ***
 
 ## 📱 Dentro de uma aplicação
 
-Abra um app na lista (ou em `/dashboard/app/{id}`). A sidebar passa a mostrar o menu **daquele app**:
+Abra uma aplicação na lista (ou em `/dashboard/app/{id}`). A barra lateral passa a mostrar o menu **daquela aplicação**:
 
 | Item                  | Caminho                            |
 | --------------------- | ---------------------------------- |
@@ -49,13 +47,13 @@ Abra um app na lista (ou em `/dashboard/app/{id}`). A sidebar passa a mostrar o 
 | Edge                  | `/dashboard/app/{id}/edge` (sites) |
 | Configurações         | `/dashboard/app/{id}/settings`     |
 
-Para **voltar** à lista de apps, use o link de voltar no topo da sidebar do app.
+Para **voltar** à lista de aplicações, use o link de voltar no topo da barra lateral.
 
 ***
 
 ## 🗄️ Dentro de um banco de dados
 
-Abra um database em `/dashboard/databases/{id}`:
+Abra um banco de dados em `/dashboard/databases/{id}`:
 
 | Item          | Caminho                     |
 | ------------- | --------------------------- |
@@ -91,7 +89,7 @@ Criar um banco novo: `/dashboard/databases/create`.
 
 ***
 
-## 🛠️ Ferramentas (grupo na sidebar)
+## 🛠️ Ferramentas (grupo na barra lateral)
 
 | Item       | Caminho                |
 | ---------- | ---------------------- |
@@ -106,26 +104,26 @@ Criar um banco novo: `/dashboard/databases/create`.
 
 ## ⚙️ Conta, equipe e integrações
 
-| Item                 | Onde                                             |
-| -------------------- | ------------------------------------------------ |
-| Equipes              | `/dashboard/teams`                               |
-| GitHub               | `/dashboard/github`                              |
-| Conta / perfil       | menu do usuário → Conta (`/dashboard/account`)   |
-| Assinatura / billing | menu do usuário → Billing (`/dashboard/billing`) |
+| Item           | Onde                                             |
+| -------------- | ------------------------------------------------ |
+| Equipes        | `/dashboard/teams`                               |
+| GitHub         | `/dashboard/github`                              |
+| Conta / perfil | menu do usuário → Conta (`/dashboard/account`)   |
+| Assinatura     | menu do usuário → Billing (`/dashboard/billing`) |
 
 ***
 
 ## 🔎 Atalhos úteis
 
-| Quero…                        | Vá em                                                               |
-| ----------------------------- | ------------------------------------------------------------------- |
-| Excluir ou reiniciar um app   | Lista de **Apps** (`/dashboard`) — selecione e use a barra de ações |
-| Subdomínio ou domínio próprio | **Domínios**                                                        |
-| Token da API                  | **API Keys** (ferramentas)                                          |
-| Variáveis de todas as apps    | **Env global** (ferramentas) ou env de cada app                     |
-| Arquivos estáticos públicos   | **CDN**                                                             |
-| Servidor Linux com SSH        | **VPS**                                                             |
+| Quero…                             | Vá em                                                              |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| Excluir ou reiniciar uma aplicação | Lista de **Apps** (`/dashboard`). Selecione e use a barra de ações |
+| Subdomínio ou domínio próprio      | **Domínios**                                                       |
+| Token da API                       | **API Keys** (ferramentas)                                         |
+| Variáveis de todas as aplicações   | **Env global** (ferramentas) ou as variáveis de cada aplicação     |
+| Arquivos estáticos públicos        | **CDN**                                                            |
+| Servidor Linux com SSH             | **VPS**                                                            |
 
-{% content-ref url="../general-questions/how-to-delete-an-application.md" %}
-[how-to-delete-an-application.md](../general-questions/how-to-delete-an-application.md)
+{% content-ref url="how-to-delete-an-application.md" %}
+[how-to-delete-an-application.md](how-to-delete-an-application.md)
 {% endcontent-ref %}

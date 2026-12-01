@@ -203,6 +203,6 @@ A VPS **não** aparece na lista de aplicações. Um site da Discloud **não** vi
 [addons.md](addons.md)
 {% endcontent-ref %}
 
-{% content-ref url="../faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md" %}
-[where-to-find-things-in-the-dashboard.md](../faq/troubleshooting-solutions/where-to-find-things-in-the-dashboard.md)
+{% content-ref url="../faq/general-questions/where-to-find-things-in-the-dashboard.md" %}
+[where-to-find-things-in-the-dashboard.md](../faq/general-questions/where-to-find-things-in-the-dashboard.md)
 {% endcontent-ref %}
