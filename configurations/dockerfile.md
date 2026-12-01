@@ -1,5 +1,5 @@
 ---
-description: Como criar um Dockerfile compatível com a Discloud
+description: Como criar um Dockerfile compatível com a Discloud.
 icon: docker
 ---
 
@@ -174,7 +174,7 @@ O volume **não** é o lugar do código que vai rodar. É o lugar onde a aplica�
 | **Com o app ligado**                        | O que a app **criar ou salvar** aí **persiste**. |
 
 {% hint style="danger" %}
-`COPY index.js /home/discloud/` no Dockerfile **não** faz o `index.js` existir na inicialização. Código na imagem (ex.: `/app`); volume só para dados.
+`COPY index.js /home/discloud/` no Dockerfile **não** faz o `index.js` existir na inicialização. Código na imagem (ex.: `/app`). Volume só para dados.
 {% endhint %}
 
 Exemplo de separação:
@@ -277,10 +277,10 @@ CMD ["python", "bot.py"]
 | Problema                           | Causa comum                                | Solução                                                          |
 | ---------------------------------- | ------------------------------------------ | ---------------------------------------------------------------- |
 | App não entrou no fluxo Dockerfile | `MAIN` errado ou ausente                   | `MAIN=Dockerfile` no `discloud.config` (ou selecionar no painel) |
-| Site não abre                      | Não escuta na porta pública 8080           | Escutar em `0.0.0.0:8080`; outra porta não vai para o domínio    |
+| Site não abre                      | Não escuta na porta pública 8080           | Escutar em `0.0.0.0:8080`. Outra porta não vai para o domínio    |
 | Permission denied                  | Pasta do código ou volume sem dono 1000    | `chown` + `COPY --chown=1000:1000` + `USER 1000`                 |
 | App cai ao iniciar                 | `CMD`/`ENTRYPOINT` inválido ou path errado | Comando apontando para o código na imagem                        |
-| Arquivo do `COPY` “sumiu”          | Foi para `/home/discloud` no build         | Código na imagem; volume só para dados em runtime                |
+| Arquivo do `COPY` “sumiu”          | Foi para `/home/discloud` no build         | Código na imagem. Volume só para dados em runtime                |
 | Perdi dados no rebuild             | Salvou fora do volume                      | Gravar em `/home/discloud` com o app ligado                      |
 
 ***
@@ -290,7 +290,7 @@ CMD ["python", "bot.py"]
 * Não use `MAIN=index.js` (ou outro arquivo) se a intenção é o fluxo de Dockerfile.
 * Não coloque o código executável em `/home/discloud` no Dockerfile.
 * Não espere que um `COPY` para o volume no build apareça na inicialização.
-* Não use outra porta que não a **8080** para o site público. Só a 8080 vai para o subdomínio/domínio; outras portas ficam só internas (VLAN, se ativada).
+* Não use outra porta que não a **8080** para o site público. Só a 8080 vai para o subdomínio/domínio. Outras portas ficam só internas (VLAN, se ativada).
 * Não rode como root: o runtime força UID **1000**.
 * Aplicações com Dockerfile **não migram automaticamente** entre clusters. Para mudar de cluster/Projeto, remova e hospede de novo.
 
@@ -303,4 +303,4 @@ CMD ["python", "bot.py"]
 3. UID **1000** + permissão 1000 na pasta do código **e** no volume
 4. Sites na porta pública **8080** (única exposta ao domínio)
 5. Código na imagem (ex. `/app`), **nunca** no volume
-6. Volume `/home/discloud` = onde a app **salva** o que deve viver; o que for no build para essa pasta **não fica**
+6. Volume `/home/discloud` = onde a app **salva** o que deve viver. O que for no build para essa pasta **não fica**
