@@ -89,7 +89,7 @@ If the dashboard and `discloud.config` have different values, what was applied o
 
 ## 🧵 Hostname rules
 
-### Applications
+### 📱 Applications
 
 | Rule       | Value                                                                       |
 | ---------- | --------------------------------------------------------------------------- |
@@ -100,7 +100,7 @@ If the dashboard and `discloud.config` have different values, what was applied o
 
 Valid examples: `billing-api`, `my_cache`, `internal_api`.
 
-### Databases (when editing the hostname)
+### 🗄️ Databases (when editing the hostname)
 
 | Rule           | Value                                                                                 |
 | -------------- | ------------------------------------------------------------------------------------- |
