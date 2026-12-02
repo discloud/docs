@@ -7,83 +7,227 @@ icon: code-fork
 
 # Versions
 
-## ⚙️ **Setting Up Your Application Version**
+## ⚙️ Setting the version
 
-When deploying your application on **Discloud**, you may need to specify the correct **language version** for your project. You can do this by setting the `VERSION=` parameter inside your [`discloud.config`](./) file.
+Set the runtime version in [`discloud.config`](./) with `VERSION=`:
 
-**📌 How to Set the Version**
-
-To set the desired version, add the following line to your configuration file:
-
-<pre class="language-properties" data-title="discloud.config"><code class="lang-properties"><a data-footnote-ref href="#user-content-fn-1"># ...</a>
-VERSION=current
+```properties
 # ...
-</code></pre>
+VERSION=latest
+# ...
+```
 
-Replace `"current"` with your preferred version from the list below.
+Use a value from the lists below (for your project's language).
 
 {% hint style="info" %}
-If you're unsure which version to choose, using `latest` will always select the latest stable **LTS (Long-Term Support) version**, which is recommended for most applications.
+If you're unsure, use `latest` (recommended stable) or the **default version** listed for each runtime. `legacy` points to an older stable/LTS release. For Node.js, `lts` and `current` are also valid aliases.
+{% endhint %}
+
+{% hint style="success" %}
+You no longer need the old `suja` image for system packages: use [`APT=`](apt.md) in `discloud.config` instead.
 {% endhint %}
 
 ***
 
-## 📑 **Available Versions**
+## 📑 Available versions
 
-<details>
+### 🟨 JavaScript / TypeScript (Node.js)
 
-<summary>🟨 JavaScript (Node.js)</summary>
+Default: **`22`**. Alias `legacy` → `20`.
 
-<table><thead><tr><th width="177">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest <strong>stable</strong> version of <strong>Node.js (LTS)</strong> <mark style="color:green;">(<strong>recommended</strong>)</mark>.</td></tr><tr><td><code>current</code></td><td>Latest <strong>available</strong> version of <strong>Node.js</strong>.</td></tr><tr><td><code>20</code></td><td>Node.js 20.x</td></tr><tr><td><code>18</code></td><td>Node.js 18.x</td></tr><tr><td><code>16.13.2</code></td><td>Node.js 16.13.2</td></tr><tr><td><code>18.x.x</code></td><td>Alternative stable release of Node.js 18</td></tr><tr><td><code>14.18.3</code></td><td>Node.js 14.18.3 (deprecated)</td></tr><tr><td><code>legacy</code></td><td>Older legacy version of Node.js.</td></tr><tr><td><code>suja</code></td><td>Heavier version of <code>latest</code> with <strong>pre-installed</strong> <a href="apt.md"><strong>APT packages</strong></a>. Recommended only as a <strong>last resort</strong>.</td></tr></tbody></table>
+| Version          | Details                          |
+| ---------------- | -------------------------------- |
+| `latest` / `lts` | Stable Node.js LTS (recommended) |
+| `current`        | Node.js _current_ channel        |
+| `24`             | Node.js 24.x                     |
+| `23`             | Node.js 23.x                     |
+| `22`             | Node.js 22.x (default)           |
+| `21`             | Node.js 21.x                     |
+| `20`             | Node.js 20.x                     |
+| `19`             | Node.js 19.x                     |
+| `18`             | Node.js 18.x                     |
+| `16`             | Node.js 16.x                     |
+| `14`             | Node.js 14.x                     |
+| `legacy`         | Alias for older LTS (`20`)       |
 
-</details>
+TypeScript uses the same Node.js runtime.
 
-<details>
+### 🟠 Bun
 
-<summary>🐍 Python</summary>
+Default: **`1.2`**. Alias `legacy` → `1.0`.
 
-<table><thead><tr><th width="178">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td>latest</td><td>Latest <strong>stable</strong> version of <strong>Python (LTS)</strong> <mark style="color:green;">(<strong>recommended</strong>)</mark>.</td></tr><tr><td>3.11</td><td>Python 3.11</td></tr><tr><td>3.10</td><td>Python 3.10</td></tr><tr><td>3.9</td><td>Python 3.9</td></tr><tr><td>3.9.10</td><td>Python 3.9.10</td></tr><tr><td>2.7</td><td>Python 2.7 (deprecated)</td></tr><tr><td>legacy</td><td>Older legacy version of Python.</td></tr><tr><td><code>suja</code></td><td>Heavier version of <code>latest</code> with <strong>pre-installed</strong> <a href="apt.md"><strong>APT packages</strong></a>. Recommended only as a <strong>last resort</strong>.</td></tr></tbody></table>
+| Version  | Details           |
+| -------- | ----------------- |
+| `latest` | Latest stable     |
+| `1.2`    | Bun 1.2 (default) |
+| `1.1`    | Bun 1.1           |
+| `1.0`    | Bun 1.0           |
+| `legacy` | Alias for `1.0`   |
 
-</details>
+### 🦕 Deno
 
-<details>
+Default: **`2.2`**. Alias `legacy` → `1.46`.
 
-<summary>☕ Java</summary>
+| Version  | Details            |
+| -------- | ------------------ |
+| `latest` | Latest stable      |
+| `2.2`    | Deno 2.2 (default) |
+| `2.1`    | Deno 2.1           |
+| `2.0`    | Deno 2.0           |
+| `1.46`   | Deno 1.46          |
+| `1.45`   | Deno 1.45          |
+| `1.44`   | Deno 1.44          |
+| `1.40`   | Deno 1.40          |
+| `legacy` | Alias for `1.46`   |
 
-<table><thead><tr><th width="180">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest stable version of <strong>OpenJDK</strong>.</td></tr><tr><td><code>18.x.x</code></td><td>OpenJDK 18</td></tr><tr><td><code>17.x.x</code></td><td>OpenJDK 17</td></tr><tr><td><code>16.x.x</code></td><td>OpenJDK 16</td></tr></tbody></table>
+### 🐍 Python
 
-</details>
+Default: **`3.13`**. Alias `legacy` → `3.11`.
 
-<details>
+| Version  | Details               |
+| -------- | --------------------- |
+| `latest` | Latest stable         |
+| `3.14`   | Python 3.14           |
+| `3.13`   | Python 3.13 (default) |
+| `3.12`   | Python 3.12           |
+| `3.11`   | Python 3.11           |
+| `3.10`   | Python 3.10           |
+| `3.9`    | Python 3.9            |
+| `3.8`    | Python 3.8            |
+| `3.7`    | Python 3.7            |
+| `legacy` | Alias for `3.11`      |
 
-<summary>💎 Ruby</summary>
+### ☕ Java
 
-<table><thead><tr><th width="179">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest stable version of <strong>Ruby</strong> (<strong>recommended</strong>).</td></tr><tr><td><code>3.1.0</code></td><td>Ruby 3.1.0</td></tr><tr><td><code>2.7.5</code></td><td>Ruby 2.7.5</td></tr></tbody></table>
+Default: **`21`**. Alias `legacy` → `17`.
 
-</details>
+| Version  | Details               |
+| -------- | --------------------- |
+| `latest` | Latest stable (25)    |
+| `25`     | Java 25               |
+| `21`     | Java 21 LTS (default) |
+| `17`     | Java 17 LTS           |
+| `11`     | Java 11 LTS           |
+| `8`      | Java 8                |
+| `legacy` | Alias for `17`        |
 
-<details>
+### 💎 Ruby
 
-<summary>🐹 Go</summary>
+Default: **`3.4`**. Alias `legacy` → `3.2`.
 
-<table><thead><tr><th width="179">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest stable version of <strong>Go</strong> (<strong>recommended</strong>).</td></tr><tr><td><code>1.16.13</code></td><td>Go 1.16.13</td></tr><tr><td><code>1.7.6</code></td><td>Go 1.7.6</td></tr></tbody></table>
+| Version  | Details            |
+| -------- | ------------------ |
+| `latest` | Latest stable      |
+| `3.5`    | Ruby 3.5           |
+| `3.4`    | Ruby 3.4 (default) |
+| `3.3`    | Ruby 3.3           |
+| `3.2`    | Ruby 3.2           |
+| `3.1`    | Ruby 3.1           |
+| `3.0`    | Ruby 3.0           |
+| `legacy` | Alias for `3.2`    |
 
-</details>
+### 🐹 Go
 
-<details>
+Default: **`1.24`**. Alias `legacy` → `1.22`.
 
-<summary>🐘 PHP</summary>
+| Version  | Details           |
+| -------- | ----------------- |
+| `latest` | Latest stable     |
+| `1.26`   | Go 1.26           |
+| `1.25`   | Go 1.25           |
+| `1.24`   | Go 1.24 (default) |
+| `1.23`   | Go 1.23           |
+| `1.22`   | Go 1.22           |
+| `1.21`   | Go 1.21           |
+| `1.20`   | Go 1.20           |
+| `legacy` | Alias for `1.22`  |
 
-<table><thead><tr><th width="180">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest stable version of <strong>PHP</strong> (<strong>recommended</strong>).</td></tr></tbody></table>
+### 🐘 PHP
 
-</details>
+Default: **`8.4`**. Alias `legacy` → `8.2`.
 
-<details>
+| Version  | Details           |
+| -------- | ----------------- |
+| `latest` | Latest stable     |
+| `8.5`    | PHP 8.5           |
+| `8.4`    | PHP 8.4 (default) |
+| `8.3`    | PHP 8.3           |
+| `8.2`    | PHP 8.2           |
+| `8.1`    | PHP 8.1           |
+| `8.0`    | PHP 8.0           |
+| `7.4`    | PHP 7.4           |
+| `7.3`    | PHP 7.3           |
+| `legacy` | Alias for `8.2`   |
 
-<summary>🦀 Rust</summary>
+### 🦀 Rust
 
-<table><thead><tr><th width="187">Available Versions</th><th>Additional Information</th></tr></thead><tbody><tr><td><code>latest</code></td><td>Latest stable version of <strong>Rust</strong> (<strong>recommended</strong>).</td></tr><tr><td><code>suja</code></td><td>Heavier version of <code>latest</code> with <strong>pre-installed APT packages</strong>. Recommended only as a <strong>last resort</strong>.</td></tr></tbody></table>
+Default: **`1.87`**. Alias `legacy` → `1.85`.
 
-</details>
+| Version  | Details             |
+| -------- | ------------------- |
+| `latest` | Latest stable       |
+| `1.87`   | Rust 1.87 (default) |
+| `1.86`   | Rust 1.86           |
+| `1.85`   | Rust 1.85           |
+| `1.84`   | Rust 1.84           |
+| `1.83`   | Rust 1.83           |
+| `1.82`   | Rust 1.82           |
+| `1.81`   | Rust 1.81           |
+| `1.80`   | Rust 1.80           |
+| `1.75`   | Rust 1.75           |
+| `1.70`   | Rust 1.70           |
+| `legacy` | Alias for `1.85`    |
 
-[^1]: **Note:** The **`...`** only indicate the continuation of other previous or subsequent options that are not relevant to mention on this page.
+### 🟣 .NET
+
+Default: **`10.0`**. Alias `legacy` → `8.0`.
+
+| Version  | Details           |
+| -------- | ----------------- |
+| `latest` | Latest stable     |
+| `10.0`   | .NET 10 (default) |
+| `9.0`    | .NET 9            |
+| `8.0`    | .NET 8            |
+| `7.0`    | .NET 7            |
+| `6.0`    | .NET 6            |
+| `legacy` | Alias for `8.0`   |
+
+### 💧 Elixir
+
+Default: **`1.18`**. Alias `legacy` → `1.16`.
+
+| Version  | Details               |
+| -------- | --------------------- |
+| `latest` | Latest stable         |
+| `1.19`   | Elixir 1.19           |
+| `1.18`   | Elixir 1.18 (default) |
+| `1.17`   | Elixir 1.17           |
+| `1.16`   | Elixir 1.16           |
+| `1.15`   | Elixir 1.15           |
+| `1.14`   | Elixir 1.14           |
+| `1.13`   | Elixir 1.13           |
+| `1.12`   | Elixir 1.12           |
+| `legacy` | Alias for `1.16`      |
+
+### ⚙️ C++
+
+Default: **`17`** (language standard). Alias `legacy` → `14`.
+
+| Version  | Details                   |
+| -------- | ------------------------- |
+| `latest` | Newest supported standard |
+| `23`     | C++23                     |
+| `20`     | C++20                     |
+| `17`     | C++17 (default)           |
+| `14`     | C++14                     |
+| `11`     | C++11                     |
+| `legacy` | Alias for `14`            |
+
+***
+
+## 🧭 Tips
+
+* Prefer an **explicit** version (`22`, `3.13`, `8.4`, …) in production for reproducible builds.
+* If the requested version is not an exact match, the platform may pick the closest available release in the same major.
+* Sites and bots share the same runtime catalog.
+* For a fully custom environment, use your own [`Dockerfile`](../dockerfile.md).
