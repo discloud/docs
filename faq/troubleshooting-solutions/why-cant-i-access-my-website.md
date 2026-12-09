@@ -26,7 +26,7 @@ Your [`discloud.config`](../../configurations/discloud.config/) must have `TYPE=
 {% step %}
 **`ID` set to your registered subdomain**
 
-The `ID` field must contain the name of a [subdomain registered](../general-questions/how-to-create-a-subdomain.md) on your account, **without** `.discloud.app` or `.discloud.dev`:
+The `ID` field must contain the name of a [subdomain registered](../general-questions/how-to-create-a-subdomain.md) on your account, **without** the domain suffix (`.discloud.app`, `.discloud.dev`, etc.):
 
 ```ini
 TYPE=site
@@ -35,9 +35,9 @@ ID=myapp
 {% endstep %}
 
 {% step %}
-**The right address: `.discloud.app` or `.discloud.dev`**
+**The right address (`.discloud.app`, `.discloud.dev`, or another domain)**
 
-Discloud subdomains can be on `.discloud.app` or `.discloud.dev`. You don't choose which: the domain is chosen automatically by Discloud when the subdomain is created. Check the domains section of the [**Dashboard**](https://discloud.com/dashboard) to see your subdomain's address, and open that one.
+The domain is not fixed to `.discloud.app`: Discloud subdomains can be on `.discloud.app`, `.discloud.dev`, or other domains in the future. You don't choose which: the domain is chosen automatically by Discloud when the subdomain is created. Check the domains section of the [**Dashboard**](https://discloud.com/dashboard) to see your subdomain's exact address, and open that one.
 {% endstep %}
 
 {% step %}

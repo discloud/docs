@@ -17,9 +17,9 @@ To allow external access to your app, Discloud offers the option to create a **c
 <figure><img src="../../.gitbook/assets/subdomain-flow.png" alt="Discloud subdomain flow"><figcaption></figcaption></figure>
 
 {% hint style="info" %}
-#### **`.discloud.app` or `.discloud.dev`?**
+#### **Which domain does the subdomain use? (`.discloud.app`, `.discloud.dev`, and others)**
 
-Your subdomain ends up on `.discloud.app` or on `.discloud.dev`. You don't choose which: Discloud chooses the domain automatically when the subdomain is created, depending on the demand on each domain. In `discloud.config`, you always use only the subdomain name.
+The domain is not fixed to `.discloud.app`: your subdomain may end up on `.discloud.app`, `.discloud.dev`, or other domains Discloud may add in the future. You don't choose which: Discloud picks the domain automatically when the subdomain is created, depending on demand. In `discloud.config`, you always use only the subdomain name.
 {% endhint %}
 
 ***
@@ -93,7 +93,7 @@ ID=yoursubdomain
 {% hint style="warning" %}
 #### **How to specify the subdomain in the `discloud.config` file?**
 
-Use only the subdomain name, **not** the full domain (e.g., use `myapp`, not `myapp.discloud.app` or `myapp.discloud.dev`).
+Use only the subdomain name, **not** the full domain (e.g., use `myapp`, not `myapp.discloud.app`, `myapp.discloud.dev`, or another domain suffix).
 
 Example:
 
@@ -119,7 +119,7 @@ Your registered subdomain can have two states:
 #### **🔵 In use**
 
 * The subdomain is **registered and in use**.
-* An app is currently deployed and accessible at `https://yoursubdomain.discloud.app` or `https://yoursubdomain.discloud.dev`, depending on the domain chosen when the subdomain was created.
+* An app is currently deployed and accessible at the address assigned when the subdomain was created (e.g., `https://yoursubdomain.discloud.app`, `https://yoursubdomain.discloud.dev`, or another Discloud domain).
 * Traffic is being routed to your app on port 8080.
 {% endhint %}
 
@@ -135,7 +135,7 @@ Your registered subdomain can have two states:
 
 ## 🌍 Access Your Site
 
-Once your subdomain is **In use**, you can access it at one of these addresses, depending on the domain chosen when the subdomain was created:
+Once your subdomain is **In use**, open it using the address shown in the dashboard (for example, on `.discloud.app`, `.discloud.dev`, or another domain assigned by Discloud at creation time):
 
 ```
 https://yoursubdomain.discloud.app

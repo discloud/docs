@@ -14,7 +14,7 @@ On **Discloud**, any application that uses a **network port** and requires **ext
 * 📊 **Dashboards** (for Bots or standalone)
 * 🤖 **Bots with Web Interfaces**
 
-To allow external access, Discloud routes traffic through a proxy to **port 8080** and **host 0.0.0.0** of your application using a **subdomain** (e.g., `myapp.discloud.app`).
+To allow external access, Discloud routes traffic through a proxy to **port 8080** and **host 0.0.0.0** of your application using a **subdomain** (e.g., `myapp.discloud.app`, `myapp.discloud.dev`, or another domain assigned by Discloud).
 
 ***
 
@@ -54,7 +54,7 @@ To host a website or API, you must meet these criteria:
 {% step %}
 **📡 Register a Subdomain**
 
-Before deploying, you need to reserve your unique address by creating a Discloud subdomain. The domain (`.discloud.app` or `.discloud.dev`) is chosen automatically by Discloud when the subdomain is created.
+Before deploying, you need to reserve your unique address by creating a Discloud subdomain. The domain is not fixed to `.discloud.app`: it can be `.discloud.app`, `.discloud.dev`, or other domains in the future, chosen automatically by Discloud when the subdomain is created.
 {% endstep %}
 
 {% step %}
@@ -76,7 +76,7 @@ VERSION=latest
 ```
 
 * **`TYPE=site`**: Identifies the app as a web service.
-* **`ID`**: Your registered subdomain name. **Do not** include `.discloud.app` or `.discloud.dev` (e.g., use `my-app`, not `my-app.discloud.app`).
+* **`ID`**: Your registered subdomain name. **Do not** include the domain suffix such as `.discloud.app` or `.discloud.dev` (e.g., use `my-app`, not `my-app.discloud.app`).
 * **`MAIN`**: The entry point of your application.
 * **`RAM`**: Allocated memory (min. 512MB for sites).
 {% endstep %}

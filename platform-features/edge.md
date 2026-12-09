@@ -39,7 +39,7 @@ To use Edge, you must meet these criteria:
 {% endhint %}
 
 {% hint style="success" %}
-[**Custom domain**](custom-domain.md) – The site needs an active custom domain. A `*.discloud.app` [subdomain](../faq/general-questions/how-to-create-a-subdomain.md) doesn't count.
+[**Custom domain**](custom-domain.md) – The site needs an active custom domain. A Discloud [subdomain](../faq/general-questions/how-to-create-a-subdomain.md) (`*.discloud.app`, `*.discloud.dev`, or other Discloud-provided domains) doesn't count.
 {% endhint %}
 
 {% hint style="warning" %}
