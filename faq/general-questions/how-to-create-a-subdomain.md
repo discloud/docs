@@ -17,9 +17,9 @@ Para permitir acesso externo ao seu app, a Discloud oferece a opção de criar u
 <figure><img src="../../.gitbook/assets/subdomain-flow.png" alt="Fluxo do subdomínio da Discloud"><figcaption></figcaption></figure>
 
 {% hint style="info" %}
-#### **`.discloud.app` ou `.discloud.dev`?**
+#### **Qual domínio o subdomínio usa? (`.discloud.app`, `.discloud.dev` e outros)**
 
-O seu subdomínio fica em `.discloud.app` ou em `.discloud.dev`. Não é você que escolhe: a Discloud escolhe o domínio automaticamente no momento da criação do subdomínio, conforme a demanda de cada domínio. No `discloud.config`, você usa sempre só o nome do subdomínio.
+O domínio não é fixo em `.discloud.app`: o seu subdomínio pode ficar em `.discloud.app`, `.discloud.dev` ou em outros domínios que a Discloud vier a adicionar no futuro. Não é você que escolhe: a Discloud define o domínio automaticamente no momento da criação do subdomínio, conforme a demanda. No `discloud.config`, você usa sempre só o nome do subdomínio.
 {% endhint %}
 
 ***
@@ -93,7 +93,7 @@ ID=seusubdominio
 {% hint style="warning" %}
 #### **Como especificar o subdomínio no arquivo `discloud.config`?**
 
-Use apenas o nome do subdomínio, não o domínio completo (por exemplo, use `meuapp`, e não `meuapp.discloud.app` nem `meuapp.discloud.dev`).
+Use apenas o nome do subdomínio, não o domínio completo (por exemplo, use `meuapp`, e não `meuapp.discloud.app`, `meuapp.discloud.dev` ou outro sufixo de domínio).
 
 Exemplo:
 
@@ -119,7 +119,7 @@ Seu subdomínio registrado pode ter dois estados:
 #### **🔵 Em uso**
 
 * O subdomínio está **registrado e em uso**.
-* Uma aplicação está atualmente em deploy e acessível em `https://seusubdominio.discloud.app` ou `https://seusubdominio.discloud.dev`, conforme o domínio escolhido na criação do subdomínio.
+* Uma aplicação está atualmente em deploy e acessível no endereço atribuído na criação do subdomínio (ex.: `https://seusubdominio.discloud.app`, `https://seusubdominio.discloud.dev` ou outro domínio da Discloud).
 * O tráfego está sendo roteado para a sua aplicação na porta 8080.
 {% endhint %}
 
@@ -135,7 +135,7 @@ Seu subdomínio registrado pode ter dois estados:
 
 ## 🌍 Acesse Seu Site
 
-Quando seu subdomínio estiver **Em uso**, você pode acessá-lo em um destes endereços, conforme o domínio escolhido na criação do subdomínio:
+Quando seu subdomínio estiver **Em uso**, acesse-o pelo endereço exibido no painel (por exemplo, em `.discloud.app`, `.discloud.dev` ou outro domínio atribuído pela Discloud na criação):
 
 ```
 https://seusubdominio.discloud.app

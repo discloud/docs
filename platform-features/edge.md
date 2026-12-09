@@ -39,7 +39,7 @@ Para usar o Edge, você deve atender a estes critérios:
 {% endhint %}
 
 {% hint style="success" %}
-[**Domínio personalizado**](custom-domain.md) – O site precisa de um domínio personalizado ativo. Um [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) `*.discloud.app` não serve.
+[**Domínio personalizado**](custom-domain.md) – O site precisa de um domínio personalizado ativo. Um [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) da Discloud (`*.discloud.app`, `*.discloud.dev` ou outros domínios fornecidos pela Discloud) não serve.
 {% endhint %}
 
 {% hint style="warning" %}

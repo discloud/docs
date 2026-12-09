@@ -14,7 +14,7 @@ Na **Discloud**, qualquer aplicação que use uma **porta de rede** e requeira *
 * 📊 **Dashboards** (para Bots ou independentes)
 * 🤖 **Bots com Interfaces Web**
 
-Para permitir o acesso externo, a Discloud roteia o tráfego através de um proxy para a **porta 8080** e **host 0.0.0.0** da sua aplicação usando um **subdomínio** (ex: `minhaapp.discloud.app`).
+Para permitir o acesso externo, a Discloud roteia o tráfego através de um proxy para a **porta 8080** e **host 0.0.0.0** da sua aplicação usando um **subdomínio** (ex.: `minhaapp.discloud.app`, `minhaapp.discloud.dev` ou outro domínio atribuído pela Discloud).
 
 ***
 
@@ -54,7 +54,7 @@ Para hospedar um site ou API, você deve atender a estes critérios:
 {% step %}
 **📡 Registrar um Subdomínio**
 
-Antes de implantar, você precisa reservar seu endereço único criando um subdomínio da Discloud. O domínio (`.discloud.app` ou `.discloud.dev`) é escolhido automaticamente pela Discloud no momento da criação do subdomínio.
+Antes de implantar, você precisa reservar seu endereço único criando um subdomínio da Discloud. O domínio não é fixo em `.discloud.app`: ele pode ser `.discloud.app`, `.discloud.dev` ou outros domínios no futuro, escolhido automaticamente pela Discloud no momento da criação do subdomínio.
 {% endstep %}
 
 {% step %}
@@ -76,7 +76,7 @@ VERSION=latest
 ```
 
 * **`TYPE=site`**: Identifica a aplicação como um serviço web.
-* **`ID`**: O nome do seu subdomínio registrado. **Não** inclua `.discloud.app` nem `.discloud.dev` (ex: use `minha-app`, não `minha-app.discloud.app`).
+* **`ID`**: O nome do seu subdomínio registrado. **Não** inclua o sufixo de domínio como `.discloud.app` ou `.discloud.dev` (ex: use `minha-app`, não `minha-app.discloud.app`).
 * **`MAIN`**: O ponto de entrada da sua aplicação.
 * **`RAM`**: Memória alocada (mín. 512MB para sites).
 {% endstep %}
