@@ -1,10 +1,10 @@
 # Table of contents
 
-## Introduction
+## <i class="fa-books">:books:</i> Introduction
 
 * [Welcome to Discloud](README.md)
 
-## Getting Started
+## <i class="fa-server">:server:</i> Getting Started
 
 * [Bots](getting-started/bots.md)
 * [Websites & APIs](getting-started/websites-and-apis.md)
@@ -14,7 +14,7 @@
 * [Lavalink](getting-started/lavalink.md)
 * [Migrating from Another Host](getting-started/migrating-from-another-host.md)
 
-## Deployment Methods
+## <i class="fa-server">:server:</i> Deployment Methods
 
 * [Dashboard](deployment-methods/dashboard.md)
 * [Discord Bot](deployment-methods/discord-bot/README.md)
@@ -23,7 +23,7 @@
 * [CLI](deployment-methods/cli.md)
 * [GitHub Integration](deployment-methods/github-integration.md)
 
-## Platform Features
+## <i class="fa-pickaxe">:pickaxe:</i> Platform Features
 
 * [Projects](platform-features/projects.md)
 * [Teams and Permissions](platform-features/teams-and-permissions.md)
@@ -38,7 +38,7 @@
 * [Add-ons](platform-features/addons.md)
 * [VPS](platform-features/vps.md)
 
-## Configurations
+## <i class="fa-gear">:gear:</i> Configurations
 
 * [discloud.config](configurations/discloud.config/README.md)
   * [APT](configurations/discloud.config/apt.md)
@@ -47,7 +47,7 @@
 * [.discloudignore](configurations/.discloudignore.md)
 * [Puppeteer](configurations/puppeteer.md)
 
-## Development Environment
+## <i class="fa-laptop-code">:laptop-code:</i> Development Environment
 
 * [Supported Languages](development-environment/supported-languages/README.md)
   * [JavaScript](development-environment/supported-languages/javascript/README.md)
@@ -73,7 +73,7 @@
   * [Java](development-environment/local-environment/java.md)
   * [PHP](development-environment/local-environment/php.md)
 
-## API & SDKs
+## <i class="fa-link">:link:</i> API & SDKs
 
 * [API Overview](api-and-sdks/api-overview/README.md)
   * [Authentication](api-and-sdks/api-overview/authentication.md)
@@ -95,7 +95,7 @@
   * [\[WIP\] Getting Started](api-and-sdks/python-library/getting-started.md)
   * [\[WIP\] Usage Examples](api-and-sdks/python-library/usage-examples.md)
 
-## FAQ
+## <i class="fa-question">:question:</i> FAQ
 
 * [Where to Get Help](faq/where-to-get-help.md)
 * [General Questions](faq/general-questions/README.md)
@@ -124,7 +124,7 @@
   * [Why won't my dependencies install?](faq/troubleshooting-solutions/dependencies-not-installing.md)
   * [Why can't I access my website?](faq/troubleshooting-solutions/why-cant-i-access-my-website.md)
 
-## About
+## <i class="fa-book-blank">:book-blank:</i> About
 
 * [Donations](about/donations.md)
 
