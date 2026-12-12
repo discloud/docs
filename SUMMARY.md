@@ -1,10 +1,10 @@
 # Table of contents
 
-## Introdução <a href="#introduction" id="introduction"></a>
+## <i class="fa-books">:books:</i> Introdução <a href="#introduction" id="introduction"></a>
 
 * [Bem-vindo à Discloud](README.md)
 
-## Primeiros Passos <a href="#getting-started" id="getting-started"></a>
+## <i class="fa-server">:server:</i> Primeiros Passos <a href="#getting-started" id="getting-started"></a>
 
 * [Bots](getting-started/bots.md)
 * [Websites e APIs](getting-started/websites-and-apis.md)
@@ -14,7 +14,7 @@
 * [Lavalink](getting-started/lavalink.md)
 * [Migrar de Outra Hospedagem](getting-started/migrating-from-another-host.md)
 
-## Formas de Deploy <a href="#deployment-methods" id="deployment-methods"></a>
+## <i class="fa-server">:server:</i> Formas de Deploy <a href="#deployment-methods" id="deployment-methods"></a>
 
 * [Painel de Controle](deployment-methods/dashboard.md)
 * [Bot do Discord](deployment-methods/discord-bot/README.md)
@@ -23,7 +23,7 @@
 * [CLI](deployment-methods/cli.md)
 * [Integração com GitHub](deployment-methods/github-integration.md)
 
-## Recursos da Plataforma <a href="#platform-features" id="platform-features"></a>
+## <i class="fa-pickaxe">:pickaxe:</i> Recursos da Plataforma <a href="#platform-features" id="platform-features"></a>
 
 * [Projetos](platform-features/projects.md)
 * [Equipes e Permissões](platform-features/teams-and-permissions.md)
@@ -38,7 +38,7 @@
 * [Add-ons](platform-features/addons.md)
 * [VPS](platform-features/vps.md)
 
-## Configurações <a href="#configurations" id="configurations"></a>
+## <i class="fa-gear">:gear:</i> Configurações <a href="#configurations" id="configurations"></a>
 
 * [discloud.config](configurations/discloud.config/README.md)
   * [APT](configurations/discloud.config/apt.md)
@@ -47,7 +47,7 @@
 * [.discloudignore](configurations/.discloudignore.md)
 * [Puppeteer](configurations/puppeteer.md)
 
-## Ambiente de Desenvolvimento <a href="#development-environment" id="development-environment"></a>
+## <i class="fa-laptop-code">:laptop-code:</i> Ambiente de Desenvolvimento <a href="#development-environment" id="development-environment"></a>
 
 * [Linguagens Suportadas](development-environment/supported-languages/README.md)
   * [JavaScript](development-environment/supported-languages/javascript/README.md)
@@ -73,7 +73,7 @@
   * [Java](development-environment/local-environment/java.md)
   * [PHP](development-environment/local-environment/php.md)
 
-## API e SDKs <a href="#api-and-sdks" id="api-and-sdks"></a>
+## <i class="fa-link">:link:</i> API e SDKs <a href="#api-and-sdks" id="api-and-sdks"></a>
 
 * [Visão Geral da API](api-and-sdks/api-overview/README.md)
   * [Autenticação](api-and-sdks/api-overview/authentication.md)
@@ -95,7 +95,7 @@
   * [\[EM ANDAMENTO\] Introdução](api-and-sdks/python-library/getting-started.md)
   * [\[EM ANDAMENTO\] Exemplos de Uso](api-and-sdks/python-library/usage-examples.md)
 
-## FAQ
+## <i class="fa-question">:question:</i> FAQ
 
 * [Onde Obter Ajuda](faq/where-to-get-help.md)
 * [Perguntas Gerais](faq/general-questions/README.md)
@@ -124,7 +124,7 @@
   * [Por que as dependências não instalam?](faq/troubleshooting-solutions/dependencies-not-installing.md)
   * [Por que não consigo acessar meu site?](faq/troubleshooting-solutions/why-cant-i-access-my-website.md)
 
-## Sobre <a href="#about" id="about"></a>
+## <i class="fa-book-blank">:book-blank:</i> Sobre <a href="#about" id="about"></a>
 
 * [Doações](about/donations.md)
 
