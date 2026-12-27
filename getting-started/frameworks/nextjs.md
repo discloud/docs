@@ -9,13 +9,17 @@ icon: 'n'
 
 This step-by-step guide shows how to prepare, configure, and deploy a **Next.js** application on Discloud.
 
-There are two main approaches:
+There are two approaches:
 
-* [**Built-in Next.js server (recommended)**](nextjs.md#deployment-options) – use `next build` + `next start` **without a custom server**.
-* [**Static export**](nextjs.md#deployment-options) – generate a fully static site, ideal for sites without SSR or API Routes.
+* **Built-in Next.js server (recommended)** – use `next build` + `next start`. This option supports SSR, route handlers, and API routes.
+* **Static export** – use `output: "export"` to generate files in `out/`, for sites without SSR or API routes.
 
 {% hint style="info" %}
 This guide assumes you already have a Next.js project running locally.
+{% endhint %}
+
+{% hint style="danger" %}
+For Next.js on Discloud, set **`distDir: "dist"`**. When `discloud.config` has `BUILD`, Discloud expects the build output in `dist`. If the project keeps the default `.next` folder, startup fails with `Could not find a production build in the '.next' directory`.
 {% endhint %}
 
 ***
@@ -53,29 +57,61 @@ If you are not yet familiar with the local environment, check:
 
 ***
 
-## 🧹 Preparing project files
+## 🚀 Recommended deploy: built-in server
 
-Before compressing your project into a `.zip`, create a [**`.discloudignore`**](../../configurations/.discloudignore.md) file in the project root to exclude unnecessary files and folders from the upload:
+In this option, Discloud installs dependencies and builds the app on its own servers. Upload source files only.
 
+{% stepper %}
+{% step %}
+**Set `distDir` to `dist`**
+
+By default, Next.js writes the production build to `.next`. On Discloud, the build output must go to `dist`.
+
+{% tabs %}
+{% tab title="next.config.ts" %}
+```ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  distDir: "dist",
+};
+
+export default nextConfig;
 ```
-node_modules/
-dist/
-.next/
-.env
-.env.local
-.git
-package-lock.json
+{% endtab %}
+
+{% tab title="next.config.mjs" %}
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  distDir: "dist",
+};
+
+export default nextConfig;
 ```
+{% endtab %}
+
+{% tab title="next.config.js" %}
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  distDir: "dist",
+};
+
+module.exports = nextConfig;
+```
+{% endtab %}
+{% endtabs %}
 
 {% hint style="info" %}
-The `.discloudignore` file works similarly to `.gitignore`, but it is used by Discloud to ignore files at upload time.
+When you run `next build`, Next.js may update `tsconfig.json` to include `dist/types/**/*.ts`. That is expected.
 {% endhint %}
+{% endstep %}
 
-***
+{% step %}
+**Configure the scripts in `package.json`**
 
-## 📦 `package.json` – recommended scripts
-
-Inside your [`package.json`](../../development-environment/supported-languages/javascript/package.json.md), make sure the main Next.js scripts are defined. A basic example:
+Inside your [`package.json`](../../development-environment/supported-languages/javascript/package.json.md), use port `8080` in the `start` script:
 
 ```json
 {
@@ -87,181 +123,90 @@ Inside your [`package.json`](../../development-environment/supported-languages/j
 }
 ```
 
+`next start` reads `distDir` from the config, so you do not need an extra flag to start from `dist`.
+
 {% hint style="danger" %}
-It is important that the **`start` script uses port `8080`** (`next start -p 8080`), as this is the default port required by Discloud for websites.
+The `start` script must use port `8080` (`next start -p 8080`). That is the port Discloud requires for websites.
 {% endhint %}
 
-***
-
-### 📦 TypeScript requirement (important)
-
-If your project uses TypeScript, make sure it is installed under `dependencies` instead of `devDependencies`.
-
-Some deployment environments only install production dependencies, which can cause build failures if TypeScript is missing.
-
-#### ✅ Correct example
+If the project uses TypeScript, keep `typescript` in `dependencies`, not in `devDependencies`:
 
 ```json
 {
   "dependencies": {
-    "typescript": "^5.0.0"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5.9.3"
   }
 }
 ```
+{% endstep %}
 
-#### ❌ Incorrect example
+{% step %}
+**Test locally (optional)**
 
-```json
-{
-  "devDependencies": {
-    "typescript": "^5.0.0"
-  }
-}
+```bash
+npm install
+npm run build
+npm run start
 ```
 
-***
+Open `http://localhost:8080` to confirm that the production build works. With `distDir: "dist"`, the local build creates `dist/`.
+{% endstep %}
 
-## 🚫 Do not use the `dist` folder
+{% step %}
+**Create `discloud.config`**
 
-By default, **Next.js** outputs build files into the `.next` directory. Keep that default and **do not change `distDir` to `dist`**.
+In the project root:
 
-{% hint style="danger" %}
-**The `dist` folder is reserved by Discloud.** When your `discloud.config` has the `BUILD` option, Discloud uses the `dist` folder to build your application.
+```properties
+NAME=my-nextjs-app
+TYPE=site
+ID=my-nextjs-app
+MAIN=next.config.ts
+BUILD=npm run build
+START=npm run start
+RAM=512
+AUTORESTART=true
+VERSION=latest
+```
 
-If you build on your own computer and upload the already-built project, use a different folder name (e.g. `build` or `out`), **never `dist`**.
+* `MAIN` must point to the Next.js config file: `next.config.ts`, `next.config.mjs`, or `next.config.js`.
+* `BUILD=npm run build` runs the Next.js build on Discloud and writes the result to `dist`.
+* `ID` is the registered subdomain, without `.discloud.app` or `.discloud.dev`.
+* `START=npm run start` runs `next start -p 8080`.
+
+{% hint style="warning" %}
+Do not use `MAIN=package.json`. For sites, `MAIN` needs a supported extension such as `.ts`, `.js`, or `.mjs`. Change `ID` to your registered subdomain.
 {% endhint %}
 
-***
+For every option, see the [`discloud.config`](../../configurations/discloud.config/) guide.
+{% endstep %}
 
-## 🧩 Deployment options
+{% step %}
+**Zip source files only**
 
-<details open>
-
-<summary>Deploy without custom server (Next.js "built-in")</summary>
-
-In this option you only use the internal Next server (`next start`), without needing a `server.js`.
-
-**🔁 Basic flow**
-
-1.  Run the build locally (optional but recommended):
-
-    ```bash
-    npm run build
-    ```
-2.  Test locally:
-
-    ```bash
-    npm run start
-    ```
-3. If everything works, prepare the `.zip` and upload it to Discloud.
-
-**⚙️** [**`discloud.config`**](../../configurations/discloud.config/) **(example)**
+Because Discloud builds the app, do not upload `dist/`, `.next/`, or `node_modules/`. Create a [`.discloudignore`](../../configurations/.discloudignore.md) in the project root:
 
 ```
-MAIN=index.ts
-TYPE=site
-BUILD=npm run build
-START=npm run start
-RAM=512
-VERSION=latest
-ID=my-nextjs-app
-```
-
-</details>
-
-<details>
-
-<summary>Alternative – Static export (Next.js as a static site)</summary>
-
-If your project does not depend on **SSR** or **API Routes**, you can set `output: "export"` in `next.config.js` to generate a fully **static** site in the `out/` folder.
-
-{% code title="next.config.js" %}
-```javascript
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: "export",
-};
-
-module.exports = nextConfig;
-```
-{% endcode %}
-
-**📦** [**`package.json`**](../../development-environment/supported-languages/javascript/package.json.md) **(static export)**
-
-```json
-{
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "npx serve -s out -l 8080"
-  }
-}
-```
-
-**⚙️** [**`discloud.config`**](../../configurations/discloud.config/) **(static)**
-
-```
-MAIN=out/index.html
-TYPE=site
-BUILD=npm run build
-START=npm run start
-RAM=512
-ID=my-static-site
+node_modules/
+dist/
+.next/
+.env
+.env.local
+.git
 ```
 
 {% hint style="info" %}
-Static sites usually consume **less RAM** and are ideal for blogs, landing pages, and simple documentation.
+The `.discloudignore` file works similarly to `.gitignore`, but it is used by Discloud to ignore files at upload time.
 {% endhint %}
+{% endstep %}
 
-</details>
+{% step %}
+**Upload the project**
 
-***
-
-## 🔐 Environment variables
-
-In Next.js, public environment variables must start with `NEXT_PUBLIC_`.
-
-* Define variables via the **Discloud Dashboard**, **CLI**, or **API**.
-* Everything that starts with `NEXT_PUBLIC_` is embedded into the bundle during the **build**.
-
-Example:
-
-```env
-NEXT_PUBLIC_API_URL=https://my-backend.discloud.app
-API_SECRET_TOKEN=do-not-put-in-frontend
-```
-
-Using in components:
-
-```js
-const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-```
-
-***
-
-## 🗂️ Recommended final project structure
-
-A typical Next.js project structure for Discloud might look like:
-
-```
-my-next-app/
-├─ discloud.config
-├─ .discloudignore
-├─ package.json
-├─ next.config.js
-├─ index.ts
-├─ public/
-└─ app/ or pages/
-	 ├─ page.js
-	 └─ api/
-			└─ hello.js
-```
-
-***
-
-## 🚀 Deploying to Discloud
-
-You can deploy your Next.js app using any of the supported methods.
+Zip the project and upload it with any supported method. Discloud runs `BUILD=npm run build` and then `START=npm run start`.
 
 {% content-ref url="../../deployment-methods/dashboard.md" %}
 [dashboard.md](../../deployment-methods/dashboard.md)
@@ -278,15 +223,114 @@ You can deploy your Next.js app using any of the supported methods.
 {% content-ref url="../../deployment-methods/cli.md" %}
 [cli.md](../../deployment-methods/cli.md)
 {% endcontent-ref %}
+{% endstep %}
+{% endstepper %}
+
+***
+
+## 🔐 Environment variables
+
+In Next.js, public variables must start with `NEXT_PUBLIC_` and are embedded in the bundle during `next build`.
+
+Because the build runs on Discloud, add these values in the dashboard **before** deploying. Use the `BUILD_` prefix so the value exists during the build. Discloud removes the prefix automatically.
+
+* Define variables via the **Discloud Dashboard**, **CLI**, or **API**.
+* Secrets used only on the server can stay without the `BUILD_` prefix.
+
+Example in the dashboard:
+
+```env
+BUILD_NEXT_PUBLIC_API_URL=https://my-backend.discloud.app
+API_SECRET_TOKEN=do-not-put-in-frontend
+```
+
+In code, read the name without the prefix:
+
+```js
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+```
+
+See the full [environment variables](../../platform-features/environment-variables.md) guide.
+
+***
+
+## 🔄 Updating the app
+
+On each update, upload a new `.zip` with the changed files. Discloud runs `BUILD=npm run build` again, so you do not need to rebuild locally or manage build folders.
+
+***
+
+## 🗂️ Recommended final project structure
+
+```
+my-next-app/
+├─ discloud.config
+├─ .discloudignore
+├─ package.json
+├─ next.config.ts
+├─ public/
+└─ app/ or pages/
+	 ├─ page.tsx
+	 └─ api/
+			└─ hello/
+```
+
+***
+
+## 📦 Alternative: static export
+
+If the project does not depend on SSR or API routes, you can generate a static site in the `out/` folder.
+
+{% code title="next.config.js" %}
+```javascript
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+};
+
+module.exports = nextConfig;
+```
+{% endcode %}
+
+```json
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve -s out -l 8080"
+  }
+}
+```
+
+```properties
+NAME=my-static-site
+TYPE=site
+ID=my-static-site
+MAIN=out/index.html
+START=npm run start
+RAM=512
+VERSION=latest
+```
+
+{% hint style="warning" %}
+For static export, generate the `out/` folder locally with `npm run build` and include that folder in the `.zip`. Do not use `BUILD` in this flow: Discloud persists build output in `dist`, and `start` serves `out/`.
+{% endhint %}
+
+{% hint style="info" %}
+Static sites usually consume **less RAM** and are ideal for blogs, landing pages, and simple documentation. Most Next.js apps should use the built-in server.
+{% endhint %}
 
 ***
 
 ## 🛠️ Troubleshooting (common errors)
 
-|                                    |                                                                                                                                                                                              |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **App does not open / wrong port** | Check if Next is using port `8080` (`next start -p 8080` or `PORT=8080`).                                                                                                                    |
-| **Plan / permission error**        | Confirm that your account has the **correct plan** for websites/APIs.                                                                                                                        |
-| **Subdomain not configured**       | Make sure you followed the **subdomain guide** before deploying.                                                                                                                             |
-| **Build errors**                   | <ul><li>Run locally: <code>npm run build</code> and fix any errors before uploading.</li><li>Check that all <strong>dependencies</strong> are listed in <code>package.json</code>.</li></ul> |
-| **Errors when starting (`START`)** | <ul><li>Verify that the <code>start</code> script is correct.</li><li>Follow the <strong>Discloud logs</strong> to see the exact error message.</li></ul>                                    |
+|                                                                |                                                                                                                                                                                   |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Could not find a production build in the `.next` directory** | The project is still writing the build to `.next`. Add `distDir: "dist"` to `next.config.ts`, `next.config.mjs`, or `next.config.js` and deploy again with `BUILD=npm run build`. |
+| **Error in `discloud.config` / main file**                     | Check `MAIN`. Point it to `next.config.ts`, `next.config.mjs`, or `next.config.js`, and confirm `TYPE=site` and a valid registered `ID`.                                          |
+| **The build fails with a TypeScript error**                    | Move `typescript` to `dependencies`.                                                                                                                                              |
+| **App does not open / wrong port**                             | Confirm that the start script is `next start -p 8080`.                                                                                                                            |
+| **Plan / permission error**                                    | Confirm that your account has the **correct plan** for websites/APIs.                                                                                                             |
+| **Subdomain not configured**                                   | Make sure you followed the **subdomain** guide before deploying.                                                                                                                  |
+| **Build errors**                                               | Run `npm run build` locally and fix any errors before uploading. Check that all **dependencies** are listed in `package.json`.                                                    |
+| **Errors when starting (`START`)**                             | Verify that the `start` script is correct. Follow the **Discloud logs** to see the exact error message.                                                                           |
