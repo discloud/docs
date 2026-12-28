@@ -35,6 +35,7 @@
 * [Edge](platform-features/edge.md)
 * [Domínio Personalizado](platform-features/custom-domain.md)
 * [CDN](platform-features/cdn.md)
+* [Object Storage](platform-features/object-storage.md)
 * [Add-ons](platform-features/addons.md)
 * [VPS](platform-features/vps.md)
 
@@ -87,6 +88,7 @@
   * [Banco de Dados](api-and-sdks/api-overview/snapshot/database.md)
   * [Projeto](api-and-sdks/api-overview/project.md)
   * [CDN](api-and-sdks/api-overview/cdn.md)
+  * [Object Storage](api-and-sdks/api-overview/object-storage.md)
   * [Equipe](api-and-sdks/api-overview/team.md)
 * [Biblioteca NPM](api-and-sdks/npm-library/README.md)
   * [Introdução](api-and-sdks/npm-library/getting-started.md)
