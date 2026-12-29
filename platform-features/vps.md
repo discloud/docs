@@ -3,8 +3,6 @@ description: >-
   Linux servers with root over SSH. First buy RAM and SSD quota, then create the
   machine with New VPS.
 icon: server
-tags:
-  - new
 ---
 
 # VPS

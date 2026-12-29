@@ -1,8 +1,6 @@
 ---
 description: Step-by-step guide to host a Lavalink audio server on Discloud.
 icon: music
-tags:
-  - new
 ---
 
 # Lavalink
