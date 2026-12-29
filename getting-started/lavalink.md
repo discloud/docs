@@ -1,8 +1,6 @@
 ---
 description: Guia passo a passo para hospedar um servidor de áudio Lavalink na Discloud.
 icon: music
-tags:
-  - novo
 ---
 
 # Lavalink

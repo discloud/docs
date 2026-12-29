@@ -3,8 +3,6 @@ description: >-
   Servidores Linux com root por SSH. Primeiro compre a cota de RAM e SSD, depois
   crie a máquina com Nova VPS.
 icon: server
-tags:
-  - novo
 ---
 
 # VPS
