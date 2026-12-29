@@ -1,7 +1,5 @@
 ---
-description: >-
-  Lista de verificação para quando o seu site ou API hospedado na Discloud não
-  abre.
+description: O que verificar quando o seu site ou API hospedado na Discloud não abre.
 ---
 
 # Por que não consigo acessar meu site?
@@ -10,7 +8,7 @@ Se o endereço do seu site ou API não abre, confira os itens abaixo. Na maioria
 
 ***
 
-## ✅ Lista de verificação
+## ✅ O que verificar
 
 {% stepper %}
 {% step %}
