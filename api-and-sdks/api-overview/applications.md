@@ -1,4 +1,7 @@
 ---
+description: >-
+  Upload, inspect and control your applications through the API: status, logs,
+  files, RAM and more.
 icon: grid
 layout:
   width: wide

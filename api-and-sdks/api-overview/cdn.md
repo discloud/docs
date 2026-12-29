@@ -1,5 +1,5 @@
 ---
-description: Blob Storage CDN
+description: Upload and manage CDN files through the API.
 icon: diagram-project
 layout:
   width: wide

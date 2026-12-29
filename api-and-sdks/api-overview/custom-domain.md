@@ -1,4 +1,5 @@
 ---
+description: Manage your applications' custom domains through the API.
 icon: globe-www
 layout:
   width: wide

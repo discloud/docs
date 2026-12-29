@@ -1,7 +1,8 @@
 ---
+description: Usage examples for the Discloud Python library (work in progress).
 hidden: true
 icon: vial
 ---
 
-# Usage Examples
+# \[WIP] Usage Examples
 

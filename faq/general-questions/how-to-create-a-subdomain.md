@@ -116,7 +116,7 @@ After updating `discloud.config`, **deploy your application** for the changes to
 Your registered subdomain can have two states:
 
 {% hint style="info" %}
-#### **🔵 In use**
+#### **In use**
 
 * The subdomain is **registered and in use**.
 * An app is currently deployed and accessible at the address assigned when the subdomain was created (e.g., `https://yoursubdomain.discloud.app`, `https://yoursubdomain.discloud.dev`, or another Discloud domain).
@@ -124,7 +124,7 @@ Your registered subdomain can have two states:
 {% endhint %}
 
 {% hint style="info" %}
-#### **🟢 Free**
+#### **Free**
 
 * The subdomain is **registered and available**.
 * No app is currently using it.
@@ -146,7 +146,7 @@ https://yoursubdomain.discloud.dev
 
 ## ⚙️ Custom Domain
 
-If you **also** want to point your own domain (e.g., `yourdomain.com`) at the application — **optional**, from Diamond up — see:
+If you **also** want to point your own domain (e.g., `yourdomain.com`) at the application (**optional**, from Diamond up), see:
 
 {% content-ref url="../../platform-features/custom-domain.md" %}
 [custom-domain.md](../../platform-features/custom-domain.md)
