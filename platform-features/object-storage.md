@@ -27,7 +27,7 @@ Ingress and egress traffic is unlimited, with no bandwidth fees. You pay only fo
 Buckets are **private** by default. Only someone with an access key or a signed URL can read the files.
 {% endhint %}
 
-### Object Storage or CDN?
+### ⚖️ Object Storage or CDN?
 
 |              | Object Storage                        | [CDN](cdn.md)            |
 | ------------ | ------------------------------------- | ------------------------ |
@@ -43,7 +43,7 @@ Buckets are **private** by default. Only someone with an access key or a signed 
 
 This is where you buy the add-on, track your quota and manage your buckets and S3 users.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/rwUN3VnlLqd0YioDWg2f/object-storage-overview.png" alt="Object Storage page showing the quota, the bucket list and the user list"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-overview.png" alt="Object Storage page showing the quota, the bucket list and the user list"><figcaption></figcaption></figure>
 
 ***
 
@@ -82,7 +82,7 @@ Open [Object Storage](https://discloud.com/dashboard/object-storage), click **Ge
 
 Click **Create bucket**, enter a name and how much space to reserve. Keep **Create a default user** on to get S3 credentials for this bucket right away.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/MKBzcaH2O0KtDesOsSrd/object-storage-create-bucket.png" alt="Create bucket form with name, reserved space, access policy and default user"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-create-bucket.png" alt="Create bucket form with name, reserved space, access policy and default user"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -90,7 +90,7 @@ Click **Create bucket**, enter a name and how much space to reserve. Keep **Crea
 
 Copy the access key and the secret key, or use **Download CSV** to save everything at once. Then click **I saved it**.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/Vm59jNZQzuR97rm8vdvu/object-storage-secret.png" alt="Dialog showing the access key, secret key, endpoint and S3 bucket"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-secret.png" alt="Dialog showing the access key, secret key, endpoint and S3 bucket"><figcaption></figcaption></figure>
 
 {% hint style="warning" %}
 The secret key is shown **only once**. If you lose it, use **Reset** on the user to generate new credentials.
@@ -129,7 +129,7 @@ Old versions also take up space. If you enable versioning, add a lifecycle rule 
 
 Click **Open** on a bucket to see the file explorer.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/rbZKPje0fwxoGWlxY5q8/object-storage-files.png" alt="Bucket file explorer with folders, files and actions"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-files.png" alt="Bucket file explorer with folders, files and actions"><figcaption></figcaption></figure>
 
 | Action          | How to do it in the dashboard                                        |
 | --------------- | -------------------------------------------------------------------- |
@@ -144,7 +144,7 @@ Click **Open** on a bucket to see the file explorer.
 
 If a file with the same name already exists in the folder, the dashboard asks before replacing it. Folders can't be uploaded by dragging: create the folder and upload the files into it.
 
-### Copy between Object Storage and the CDN
+### 🔁 Copy between Object Storage and the CDN
 
 With both add-ons active, use **Send to CDN** on a file or a selection to publish a copy on the [CDN](cdn.md). Selected folders are left out. To go the other way, use **Copy to Object Storage** on a CDN file.
 
@@ -160,7 +160,7 @@ Each **user** is a pair of S3 credentials with a permission and access to one or
 
 To create one, click **New user**, enter a name, choose the permission and select the buckets.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/P5LHQ8PMztuU9Dndiyhd/object-storage-new-user.png" alt="New user form with name, permission and bucket selection"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-new-user.png" alt="New user form with name, permission and bucket selection"><figcaption></figcaption></figure>
 
 | Permission               | List | Download | Upload | Delete | Configure bucket |
 | ------------------------ | ---- | -------- | ------ | ------ | ---------------- |
@@ -181,7 +181,7 @@ From the user list you can:
 
 The connection settings are in the bucket **Settings**, on the **S3 connection** card.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/OPalCb03pu1FukwtNHB9/object-storage-connection.png" alt="S3 connection card with endpoint, region, S3 bucket and forcePathStyle"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-connection.png" alt="S3 connection card with endpoint, region, S3 bucket and forcePathStyle"><figcaption></figcaption></figure>
 
 | Field      | Value                               |
 | ---------- | ----------------------------------- |
@@ -249,7 +249,7 @@ aws s3 cp beach.jpg s3://YOUR_BUCKET/trips/beach.jpg \
 Store the secret key in [environment variables](environment-variables.md). Never put the key in browser code or public repositories.
 {% endhint %}
 
-### Share a file for a limited time
+### ⏳ Share a file for a limited time
 
 Generate a **signed URL** in your backend with the S3 SDK or through the [Object Storage API](../api-and-sdks/api-overview/object-storage.md). Anyone with that URL can access the file until it expires.
 
@@ -263,14 +263,14 @@ Open the bucket and click **Settings** in the side menu, or click the gear icon 
 
 If your website uploads or downloads files directly from the browser, allow its address on the **CORS** card. The Discloud dashboard address is already allowed.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/mkmWRKhaxBlVwgwYUJqs/object-storage-cors.png" alt="CORS card with the list of allowed origins"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-cors.png" alt="CORS card with the list of allowed origins"><figcaption></figcaption></figure>
 
 1. Click **Add website**.
 2. Enter the address, for example `https://app.mystore.com`, and click **Add to list**. You can add several websites with the same permissions.
 3. Choose what the website can do: **Read files**, **Upload files** or **Delete files**.
 4. Click **Save**.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/aGrGbVZElBwJ9jA1ussO/object-storage-cors-add.png" alt="Add website form with the address and CORS permissions"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-cors-add.png" alt="Add website form with the address and CORS permissions"><figcaption></figcaption></figure>
 
 * Use HTTPS and only the domain, with no path or wildcard. HTTP is only accepted for testing on `localhost`.
 * Up to 20 websites per bucket.
@@ -281,14 +281,14 @@ If your website uploads or downloads files directly from the browser, allow its 
 
 Lifecycle rules automatically delete files after a number of days. Each bucket accepts up to 10 rules.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/ZKK3VIwuJgrwBjVPfBmm/object-storage-lifecycle.png" alt="Lifecycle card with an active rule"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-lifecycle.png" alt="Lifecycle card with an active rule"><figcaption></figcaption></figure>
 
 1. Click **New rule**.
 2. Under **Where to apply**, choose the whole bucket or only a folder or prefix, such as `tmp/`.
 3. Select what the rule should do and the number of days.
 4. Click **Review** and then **Save rule**.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/s3o7VC7Sl3OYL0Yv5Q5z/object-storage-lifecycle-rule.png" alt="Lifecycle rule form with scope and deadlines"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-lifecycle-rule.png" alt="Lifecycle rule form with scope and deadlines"><figcaption></figcaption></figure>
 
 | Action                       | What it does                                                                       |
 | ---------------------------- | ---------------------------------------------------------------------------------- |
@@ -311,7 +311,7 @@ With versioning, combine **Delete old files** with **Delete old versions** to fr
 
 Both actions are in the **Danger zone**, at the bottom of the bucket **Settings**.
 
-<figure><img src="https://content.gitbook.com/content/ETNoAt35DpCBhinHpaRx/blobs/czD4jidtEqr0vEmddngD/object-storage-danger.png" alt="Danger zone with the Empty bucket and Delete bucket buttons"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-danger.png" alt="Danger zone with the Empty bucket and Delete bucket buttons"><figcaption></figcaption></figure>
 
 * **Empty bucket** deletes all files, previous versions and pending uploads. The bucket itself stays.
 * **Delete bucket** removes the bucket. If it still has content, the dashboard offers **Empty and delete**.
