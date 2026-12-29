@@ -28,7 +28,7 @@ O tráfego de entrada e saída é ilimitado, sem cobrança por banda. Você paga
 Os buckets são **privados** por padrão. Só quem tem uma chave de acesso ou uma URL assinada consegue ler os arquivos.
 {% endhint %}
 
-### Object Storage ou CDN?
+### ⚖️ Object Storage ou CDN?
 
 |             | Object Storage                    | [CDN](cdn.md)             |
 | ----------- | --------------------------------- | ------------------------- |
@@ -44,7 +44,7 @@ Os buckets são **privados** por padrão. Só quem tem uma chave de acesso ou um
 
 Nessa página você contrata o add-on, acompanha a cota e gerencia seus buckets e usuários S3.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/z8eOP1uNLEV6o5JdJ6Q4/object-storage-overview.png" alt="Página do Object Storage com a cota, a lista de buckets e a lista de usuários"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-overview.png" alt="Página do Object Storage com a cota, a lista de buckets e a lista de usuários"><figcaption></figcaption></figure>
 
 ***
 
@@ -83,7 +83,7 @@ Abra [Object Storage](https://discloud.com/dashboard/object-storage), clique em 
 
 Clique em **Criar bucket**, informe um nome e quanto espaço reservar. Deixe **Criar usuário padrão** ligado para já receber as credenciais S3 desse bucket.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/8prkqbU4gnHvTlttAwzD/object-storage-create-bucket.png" alt="Formulário Criar bucket com nome, espaço reservado, política de acesso e usuário padrão"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-create-bucket.png" alt="Formulário Criar bucket com nome, espaço reservado, política de acesso e usuário padrão"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -91,7 +91,7 @@ Clique em **Criar bucket**, informe um nome e quanto espaço reservar. Deixe **C
 
 Copie a chave de acesso e a chave secreta, ou use **Baixar CSV** para salvar tudo de uma vez. Depois clique em **Já guardei**.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/K6a3Pg56bnZnJq0Ykhvm/object-storage-secret.png" alt="Janela com a chave de acesso, a chave secreta, o endpoint e o bucket S3"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-secret.png" alt="Janela com a chave de acesso, a chave secreta, o endpoint e o bucket S3"><figcaption></figcaption></figure>
 
 {% hint style="warning" %}
 A chave secreta aparece **uma única vez**. Se perder, use **Redefinir** no usuário para gerar credenciais novas.
@@ -130,7 +130,7 @@ Versões antigas também ocupam espaço. Se ativar o versionamento, crie uma reg
 
 Clique em **Abrir** em um bucket para ver o explorador de arquivos.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/QpwXlfFaOGuuiS8f0IWD/object-storage-files.png" alt="Explorador de arquivos de um bucket com pastas, arquivos e ações"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-files.png" alt="Explorador de arquivos de um bucket com pastas, arquivos e ações"><figcaption></figcaption></figure>
 
 | Ação              | Como fazer no painel                                                         |
 | ----------------- | ---------------------------------------------------------------------------- |
@@ -145,7 +145,7 @@ Clique em **Abrir** em um bucket para ver o explorador de arquivos.
 
 Se já existir um arquivo com o mesmo nome na pasta, o painel pergunta antes de substituir. Pastas não podem ser enviadas arrastando: crie a pasta e envie os arquivos dentro dela.
 
-### Copiar entre Object Storage e CDN
+### 🔁 Copiar entre Object Storage e CDN
 
 Com os dois add-ons ativos, use **Enviar para a CDN** em um arquivo ou em uma seleção para publicar uma cópia na [CDN](cdn.md). Pastas selecionadas ficam de fora. No sentido contrário, use **Copiar para o Object Storage** em um arquivo da CDN.
 
@@ -161,7 +161,7 @@ Cada **usuário** é um par de credenciais S3 com uma permissão e acesso a um o
 
 Para criar, clique em **Novo usuário**, informe um nome, escolha a permissão e marque os buckets.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/02uOZgC97YG0j14xWNUK/object-storage-new-user.png" alt="Formulário Novo usuário com nome, permissão e seleção de buckets"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-new-user.png" alt="Formulário Novo usuário com nome, permissão e seleção de buckets"><figcaption></figcaption></figure>
 
 | Permissão                  | Listar | Baixar | Enviar | Apagar | Configurar bucket |
 | -------------------------- | ------ | ------ | ------ | ------ | ----------------- |
@@ -182,7 +182,7 @@ Na lista de usuários você pode:
 
 Os dados de conexão ficam em **Configurações** do bucket, no card **Conexão S3**.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/A7mMNzWNlfF0czbHsKo2/object-storage-connection.png" alt="Card Conexão S3 com endpoint, região, bucket S3 e forcePathStyle"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-connection.png" alt="Card Conexão S3 com endpoint, região, bucket S3 e forcePathStyle"><figcaption></figcaption></figure>
 
 | Campo      | Valor                               |
 | ---------- | ----------------------------------- |
@@ -250,7 +250,7 @@ aws s3 cp praia.jpg s3://SEU_BUCKET/viagens/praia.jpg \
 Guarde a chave secreta em [variáveis de ambiente](environment-variables.md). Nunca coloque a chave no código do navegador nem em repositórios públicos.
 {% endhint %}
 
-### Compartilhar um arquivo por tempo limitado
+### ⏳ Compartilhar um arquivo por tempo limitado
 
 Gere uma **URL assinada** no seu backend com o SDK S3 ou pela [API de Object Storage](../api-and-sdks/api-overview/object-storage.md). Quem tiver essa URL consegue acessar o arquivo até ela expirar.
 
@@ -264,14 +264,14 @@ Abra o bucket e clique em **Configurações** no menu lateral, ou no ícone de e
 
 Se o seu site envia ou baixa arquivos direto pelo navegador, libere o endereço dele no card **CORS**. O endereço do painel da Discloud já vem liberado.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/0yoHtzZnw0gq3jxz7MpL/object-storage-cors.png" alt="Card CORS com a lista de origens permitidas"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-cors.png" alt="Card CORS com a lista de origens permitidas"><figcaption></figcaption></figure>
 
 1. Clique em **Adicionar site**.
 2. Informe o endereço, por exemplo `https://app.minhaloja.com`, e clique em **Adicionar à lista**. Você pode incluir vários sites com as mesmas permissões.
 3. Escolha o que o site pode fazer: **Ler arquivos**, **Enviar arquivos** ou **Excluir arquivos**.
 4. Clique em **Salvar**.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/ola37iYpiswis9Pownz9/object-storage-cors-add.png" alt="Formulário Adicionar site com o endereço e as permissões de CORS"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-cors-add.png" alt="Formulário Adicionar site com o endereço e as permissões de CORS"><figcaption></figcaption></figure>
 
 * Use HTTPS e só o domínio, sem caminho nem curinga. HTTP só é aceito para testes em `localhost`.
 * Até 20 sites por bucket.
@@ -282,14 +282,14 @@ Se o seu site envia ou baixa arquivos direto pelo navegador, libere o endereço 
 
 Regras de ciclo de vida apagam arquivos automaticamente depois de um número de dias. Cada bucket aceita até 10 regras.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/N3Edg15tcN5mZELnoSKy/object-storage-lifecycle.png" alt="Card Ciclo de vida com uma regra ativa"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-lifecycle.png" alt="Card Ciclo de vida com uma regra ativa"><figcaption></figcaption></figure>
 
 1. Clique em **Nova regra**.
 2. Em **Onde aplicar**, escolha o bucket inteiro ou só uma pasta ou prefixo, como `tmp/`.
 3. Marque o que a regra deve fazer e o prazo em dias.
 4. Clique em **Revisar** e depois em **Salvar regra**.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/aWit12mgYz0n7azhSYlv/object-storage-lifecycle-rule.png" alt="Formulário de regra de ciclo de vida com escopo e prazos"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-lifecycle-rule.png" alt="Formulário de regra de ciclo de vida com escopo e prazos"><figcaption></figcaption></figure>
 
 | Ação                         | O que faz                                                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -312,7 +312,7 @@ Com versionamento, combine **Apagar arquivos antigos** com **Apagar versões ant
 
 As duas ações ficam na **Zona de perigo**, no fim das **Configurações** do bucket.
 
-<figure><img src="https://content.gitbook.com/content/vUqkKIFudeQ2TQOirm35/blobs/KhSapGS1wQk2v7JivLTz/object-storage-danger.png" alt="Zona de perigo com os botões Esvaziar bucket e Excluir bucket"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/object-storage-danger.png" alt="Zona de perigo com os botões Esvaziar bucket e Excluir bucket"><figcaption></figcaption></figure>
 
 * **Esvaziar bucket** apaga todos os arquivos, versões anteriores e envios pendentes. O bucket continua existindo.
 * **Excluir bucket** remove o bucket. Se ele ainda tiver conteúdo, o painel oferece **Esvaziar e excluir**.
