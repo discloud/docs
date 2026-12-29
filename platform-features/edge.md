@@ -56,18 +56,12 @@ There are two tools:
 
 ## 🔀 Traffic order
 
-Every visit goes through this order (current system):
+Every visit goes through this order:
 
-```
-request
-  → domain valid and active?
-  → Redirects (active)
-  → Rules (active, by priority)
-  → application (proxy)
-```
+<figure><img src="../.gitbook/assets/edge-traffic-flow.png" alt="Diagram of traffic going through Redirects first, then Rules, and finally the application"><figcaption></figcaption></figure>
 
 1. **Redirects.** The platform checks **active** redirects, in list order. The **first** path match is applied and the visit stops there.
-2. **Rules.** If no redirect matched, **active** rules are evaluated from **highest priority** to lowest. The **first** rule whose conditions all match is the one that applies; the ones below it don't run for that visit.
+2. **Rules.** If no redirect matched, **active** rules are evaluated from **highest priority** to lowest. The **first** rule whose conditions all match is the one that applies. The ones below it don't run for that visit.
 3. **Application.** Whatever is left goes on to the site as usual (with any rewrite/headers set by the rule).
 
 {% hint style="warning" %}
@@ -78,41 +72,49 @@ Redirects run **before** rules. If an active `*` redirect exists, it catches the
 
 ## ↪️ Redirects
 
-Use them when the rule is just: “this path on this domain goes to this URL”. You don't need to repeat the source host — the redirect applies to the app's custom domain.
+Use them when the rule is just: “this path on this domain goes to this URL”. You don't need to repeat the source host. The redirect applies to the app's custom domain.
 
-### Fields
+### 📝 Fields
 
 | Field                     | How to fill it in                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | **Destination URL**       | Full address, with `https://`                                                                                                   |
-| **Source path**           | `*` = whole domain; or a path. The `*` can only be **at the end** (`/docs*`). It must start with `/`, except for `*` on its own |
+| **Source path**           | `*` = whole domain, or a path. The `*` can only be **at the end** (`/docs*`). It must start with `/`, except for `*` on its own |
 | **Type**                  | **301** permanent (definitive move, good for SEO) or **302** temporary (campaign, test)                                         |
 | **Preserve path**         | The part of the URL after the match is passed on to the destination                                                             |
 | **Preserve query string** | `?utm=...` and the rest are kept on the destination                                                                             |
 
-Pausing a redirect does **not** delete it — it just stops applying.
+Pausing a redirect does **not** delete it. It just stops applying.
 
-### How to create
+### ➕ How to create
 
 {% stepper %}
 {% step %}
+**Open Redirects**
+
 Open the app (site) → **Edge** → **Redirects** tab.
 {% endstep %}
 
 {% step %}
+**Add the redirect**
+
 Click create / add redirect.
 {% endstep %}
 
 {% step %}
+**Fill in the fields**
+
 Fill in destination, source path, type (301 or 302) and whether to preserve path/query.
 {% endstep %}
 
 {% step %}
+**Save and test**
+
 Save. Test by opening the path on the custom domain.
 {% endstep %}
 {% endstepper %}
 
-### Examples
+### 💡 Examples
 
 | Source                           | Destination                    | Effect                                                                      |
 | -------------------------------- | ------------------------------ | --------------------------------------------------------------------------- |
@@ -131,30 +133,42 @@ A rule has a **name**, status (**active** or **paused**), **priority**, one or m
 * **Actions run in the order** they appear in the rule.
 * **Priority** is the order of the list. Moving a rule up makes it be checked earlier.
 
-### How to create a rule
+### 🛠️ How to create a rule
 
 {% stepper %}
 {% step %}
+**Open Rules**
+
 App (site) → **Edge** → **Rules** tab → create rule.
 {% endstep %}
 
 {% step %}
-(Optional) Pick a **ready-made template** and adjust it. A template is only a draft — review before saving.
+**Pick a template (optional)**
+
+Pick a **ready-made template** and adjust it. A template is only a draft. Review it before saving.
 {% endstep %}
 
 {% step %}
+**Name and status**
+
 Set the **name** and whether the rule starts **active**.
 {% endstep %}
 
 {% step %}
+**Conditions**
+
 Add the **conditions** (what must match).
 {% endstep %}
 
 {% step %}
+**Actions**
+
 Add the **actions** (what to do when it matches).
 {% endstep %}
 
 {% step %}
+**Save and reorder**
+
 Save. If needed, **raise the priority** in the list so the rule is checked before the others.
 {% endstep %}
 {% endstepper %}
@@ -194,7 +208,7 @@ The **“replace text in response”** action **no longer exists**. If an old ru
 
 Actions like **respond** and **redirect** **stop** the request (the app does not run). **Rewrite** and **headers** can let the request continue to the app, already modified.
 
-### Placeholders in redirect / rewrite
+### 🧷 Placeholders in redirect / rewrite
 
 In redirect URLs (rule action) and rewrites, you can reuse the original request:
 
@@ -227,7 +241,7 @@ When creating a rule you can start from a template and adjust it:
 A template is just a draft. Save after reviewing the name, conditions and actions.
 {% endhint %}
 
-### Practical examples
+### 🧪 Practical examples
 
 | Goal                   | Condition                  | Action                        |
 | ---------------------- | -------------------------- | ----------------------------- |
@@ -239,17 +253,6 @@ A template is just a draft. Save after reviewing the name, conditions and action
 | Move an old path       | path starts with `/old`    | redirect `301` to the new URL |
 | App sees another route | path starts with `/blog`   | rewrite to `/index.html`      |
 | Security header        | (no condition or path `*`) | set `X-Frame-Options: DENY`   |
-
-***
-
-## ✅ Quick checklist
-
-1. Site with a custom domain on the current format (CNAME) and Ruby+ plan.
-2. Open **Edge** on the app.
-3. Prefer **Redirects** for simple “path A → URL B”.
-4. Use **Rules** when you need conditions (country, IP, header, method, query) or edge actions.
-5. Remember: **redirects first**, then rules.
-6. Test on the custom domain (not on the free subdomain).
 
 ***
 
