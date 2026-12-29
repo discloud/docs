@@ -1,4 +1,7 @@
 ---
+description: >-
+  Crie e gerencie seus bancos de dados pela API, com backups, restauração e
+  logs.
 icon: database
 layout:
   width: wide

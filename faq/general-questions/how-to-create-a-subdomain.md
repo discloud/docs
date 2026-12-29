@@ -116,7 +116,7 @@ Após atualizar o `discloud.config`, **faça o deploy da sua aplicação** para 
 Seu subdomínio registrado pode ter dois estados:
 
 {% hint style="info" %}
-#### **🔵 Em uso**
+#### **Em uso**
 
 * O subdomínio está **registrado e em uso**.
 * Uma aplicação está atualmente em deploy e acessível no endereço atribuído na criação do subdomínio (ex.: `https://seusubdominio.discloud.app`, `https://seusubdominio.discloud.dev` ou outro domínio da Discloud).
@@ -124,7 +124,7 @@ Seu subdomínio registrado pode ter dois estados:
 {% endhint %}
 
 {% hint style="info" %}
-#### **🟢 Livre**
+#### **Livre**
 
 * O subdomínio está **registrado e disponível**.
 * Nenhuma aplicação está usando ele no momento.
@@ -146,7 +146,7 @@ https://seusubdominio.discloud.dev
 
 ## ⚙️ Domínio Personalizado
 
-Se quiser **também** apontar o seu próprio domínio (ex.: `seudominio.com`) para a aplicação — **opcional**, a partir do Diamond —, veja:
+Se quiser **também** apontar o seu próprio domínio (ex.: `seudominio.com`) para a aplicação (**opcional**, a partir do Diamond), veja:
 
 {% content-ref url="../../platform-features/custom-domain.md" %}
 [custom-domain.md](../../platform-features/custom-domain.md)

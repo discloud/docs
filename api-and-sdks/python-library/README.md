@@ -1,7 +1,8 @@
 ---
+description: Biblioteca Python da Discloud para usar a API (em andamento).
 hidden: true
 icon: python
 ---
 
-# Biblioteca Python
+# \[EM ANDAMENTO] Biblioteca Python
 

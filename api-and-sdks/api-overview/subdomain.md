@@ -1,4 +1,5 @@
 ---
+description: Liste, consulte, crie e exclua seus subdomínios pela API.
 icon: earth-americas
 layout:
   width: wide

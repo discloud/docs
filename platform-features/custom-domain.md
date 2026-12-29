@@ -12,7 +12,7 @@ Você pode mapear seu próprio domínio (ex. `seudominio.com`) ou um subdomínio
 O padrão atual é um único registro **CNAME** apontando para o destino que o painel mostra (em geral `hosting.discloud.app`). Não use mais registros **A** / IPs.
 
 {% hint style="info" %}
-**Subdomínio e domínio personalizado.** Em [Platinum, Diamond e superiores](https://discloud.com/plans), o site já fica acessível pelo [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) que a Discloud fornece (`.discloud.app`, `.discloud.dev` e outros no futuro). Esse subdomínio **continua disponível** — não é trocado pelo domínio próprio.
+**Subdomínio e domínio personalizado.** Em [Platinum, Diamond e superiores](https://discloud.com/plans), o site já fica acessível pelo [subdomínio](../faq/general-questions/how-to-create-a-subdomain.md) que a Discloud fornece (`.discloud.app`, `.discloud.dev` e outros no futuro). Esse subdomínio **continua disponível** e não é trocado pelo domínio próprio.
 
 O **domínio personalizado** é **opcional**: só quem quiser apontar o _seu_ domínio para a aplicação precisa dele, e isso exige [Diamond ou superior](https://discloud.com/plans).
 {% endhint %}
@@ -55,7 +55,7 @@ Clique em **+ Adicionar domínio** e digite seu domínio (ex. `seudominio.com`).
 {% endstep %}
 
 {% step %}
-Clique em **Ver DNS** (ou equivalente) e copie o **destino CNAME** exibido no painel — use exatamente esse valor.
+Clique em **Ver DNS** (ou equivalente) e copie o **destino CNAME** exibido no painel. Use exatamente esse valor.
 {% endstep %}
 {% endstepper %}
 
@@ -86,13 +86,13 @@ Repita o padrão para outros subdomínios (`api`, `app`, etc.), cada um com o de
 | CNAME | `@` (ou raiz do provedor) | `hosting.discloud.app` |
 
 {% hint style="info" %}
-Nem todo provedor aceita CNAME na raiz. Na **Cloudflare**, use CNAME em `@` (CNAME flattening). Em outros DNS, use **ALIAS** / **ANAME** para o mesmo destino, se disponível — ou aponte um subdomínio (`www`) e redirecione o apex.
+Nem todo provedor aceita CNAME na raiz. Na **Cloudflare**, use CNAME em `@` (CNAME flattening). Em outros DNS, use **ALIAS** / **ANAME** para o mesmo destino, se disponível. Outra opção é apontar um subdomínio (`www`) e redirecionar o apex.
 {% endhint %}
 {% endtab %}
 {% endtabs %}
 
 {% hint style="success" %}
-#### **Cloudflare — proxy (nuvem laranja)**
+#### **Cloudflare: proxy (nuvem laranja)**
 
 Se o DNS do seu domínio estiver na **Cloudflare**, você **pode deixar o proxy ativado** (nuvem **laranja**). Isso é compatível com o domínio personalizado da Discloud.
 

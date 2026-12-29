@@ -1,4 +1,5 @@
 ---
+description: Gerencie os domínios personalizados das suas aplicações pela API.
 icon: globe-www
 layout:
   width: wide

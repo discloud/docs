@@ -1,4 +1,7 @@
 ---
+description: >-
+  Envie, consulte e controle suas aplicações pela API: status, logs, arquivos,
+  RAM e mais.
 icon: grid
 layout:
   width: wide

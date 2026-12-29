@@ -1,4 +1,5 @@
 ---
+description: Liste, crie, baixe e exclua snapshots das suas aplicações pela API.
 icon: floppy-disk
 layout:
   width: wide
