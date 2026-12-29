@@ -1,5 +1,5 @@
 ---
-description: Checklist for when your website or API hosted on Discloud doesn't load.
+description: What to check when your website or API hosted on Discloud doesn't load.
 ---
 
 # Why can't I access my website?
@@ -8,7 +8,7 @@ If your website or API address doesn't load, go through the items below. In most
 
 ***
 
-## ✅ Checklist
+## ✅ What to check
 
 {% stepper %}
 {% step %}
