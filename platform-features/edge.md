@@ -56,18 +56,12 @@ Há duas ferramentas:
 
 ## 🔀 Ordem do tráfego
 
-Cada visita passa nesta ordem (sistema atual):
+Cada visita passa nesta ordem:
 
-```
-pedido
-  → domínio válido e ativo?
-  → Redirects (ativos)
-  → Rules (ativas, por prioridade)
-  → aplicação (proxy)
-```
+<figure><img src="../.gitbook/assets/edge-traffic-flow.png" alt="Diagrama do tráfego passando primeiro pelos Redirects, depois pelas Rules e por fim pela aplicação"><figcaption></figcaption></figure>
 
 1. **Redirects.** A plataforma testa os redirects **ativos**, na ordem da lista. O **primeiro** que bater no caminho é aplicado e a visita termina ali.
-2. **Rules.** Se nenhum redirect bateu, as rules **ativas** são avaliadas da **maior prioridade** para a menor. A **primeira** cujas condições todas batem é a que vale; as de baixo não rodam nessa visita.
+2. **Rules.** Se nenhum redirect bateu, as rules **ativas** são avaliadas da **maior prioridade** para a menor. A **primeira** cujas condições todas batem é a que vale. As de baixo não rodam nessa visita.
 3. **Aplicação.** O que sobrou segue para o site normalmente (com eventual rewrite/headers definidos pela rule).
 
 {% hint style="warning" %}
@@ -78,41 +72,49 @@ Redirects rodam **antes** das rules. Se um redirect `*` estiver ativo, ele captu
 
 ## ↪️ Redirects
 
-Use quando a regra é só: “este caminho deste domínio vai para esta URL”. Não precisa repetir o host de origem — o redirect vale para o domínio personalizado do app.
+Use quando a regra é só: “este caminho deste domínio vai para esta URL”. Não precisa repetir o host de origem. O redirect vale para o domínio personalizado do app.
 
-### Campos
+### 📝 Campos
 
 | Campo                      | Como preencher                                                                                                                  |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | **URL de destino**         | Endereço completo, com `https://`                                                                                               |
-| **Caminho de origem**      | `*` = domínio inteiro; ou um caminho. O `*` só pode ficar **no final** (`/docs*`). Tem de começar com `/`, exceto o `*` sozinho |
+| **Caminho de origem**      | `*` = domínio inteiro, ou um caminho. O `*` só pode ficar **no final** (`/docs*`). Tem de começar com `/`, exceto o `*` sozinho |
 | **Tipo**                   | **301** permanente (mudança definitiva, bom para SEO) ou **302** temporário (campanha, teste)                                   |
 | **Preservar caminho**      | O pedaço da URL depois do match segue para o destino                                                                            |
 | **Preservar query string** | `?utm=...` e o resto continuam no destino                                                                                       |
 
-Pausar um redirect **não** apaga a regra — só deixa de aplicar.
+Pausar um redirect **não** apaga a regra. Só deixa de aplicar.
 
-### Como criar
+### ➕ Como criar
 
 {% stepper %}
 {% step %}
+**Abrir Redirects**
+
 Abra o app (site) → **Edge** → aba **Redirects**.
 {% endstep %}
 
 {% step %}
+**Adicionar o redirect**
+
 Clique em criar / adicionar redirect.
 {% endstep %}
 
 {% step %}
+**Preencher os campos**
+
 Preencha destino, caminho de origem, tipo (301 ou 302) e se deve preservar path/query.
 {% endstep %}
 
 {% step %}
+**Salvar e testar**
+
 Salve. Teste abrindo o caminho no domínio personalizado.
 {% endstep %}
 {% endstepper %}
 
-### Exemplos
+### 💡 Exemplos
 
 | Origem                         | Destino                        | Efeito                                                                    |
 | ------------------------------ | ------------------------------ | ------------------------------------------------------------------------- |
@@ -131,30 +133,42 @@ Uma rule tem **nome**, status (**ativa** ou **pausada**), **prioridade**, uma ou
 * **Ações rodam na ordem** em que estão na rule.
 * **Prioridade** é a ordem da lista. Subir a rule faz ela ser testada antes.
 
-### Como criar uma rule
+### 🛠️ Como criar uma rule
 
 {% stepper %}
 {% step %}
+**Abrir Rules**
+
 App (site) → **Edge** → aba **Rules** → criar rule.
 {% endstep %}
 
 {% step %}
-(Opcional) Escolha um **modelo pronto** e ajuste. O modelo é só rascunho — revise antes de salvar.
+**Escolher um modelo (opcional)**
+
+Escolha um **modelo pronto** e ajuste. O modelo é só rascunho. Revise antes de salvar.
 {% endstep %}
 
 {% step %}
+**Nome e status**
+
 Defina o **nome** e se a rule começa **ativa**.
 {% endstep %}
 
 {% step %}
+**Condições**
+
 Adicione as **condições** (o que precisa bater).
 {% endstep %}
 
 {% step %}
+**Ações**
+
 Adicione as **ações** (o que fazer quando bater).
 {% endstep %}
 
 {% step %}
+**Salvar e ordenar**
+
 Salve. Se precisar, **suba a prioridade** na lista para a rule ser testada antes das outras.
 {% endstep %}
 {% endstepper %}
@@ -194,7 +208,7 @@ Várias condições na mesma rule = **todas** precisam bater (E lógico). Ex.: c
 
 Ações como **responder** e **redirecionar** **interrompem** o pedido (o app não roda). **Rewrite** e **headers** podem deixar o pedido seguir para o app, já modificado.
 
-### Placeholders em redirect / rewrite
+### 🧷 Placeholders em redirect / rewrite
 
 Em URL de redirect (ação da rule) e em rewrite, dá para reaproveitar o pedido original:
 
@@ -227,7 +241,7 @@ Na criação dá para começar de um modelo e ajustar:
 O modelo é só um rascunho. Salve depois de revisar nome, condições e ações.
 {% endhint %}
 
-### Exemplos práticos
+### 🧪 Exemplos práticos
 
 | Objetivo                  | Condição                        | Ação                            |
 | ------------------------- | ------------------------------- | ------------------------------- |
@@ -236,20 +250,9 @@ O modelo é só um rascunho. Salve depois de revisar nome, condições e ações
 | Bloquear país             | país é `XX`                     | responder `403`                 |
 | Bloquear IP               | IP está na lista `203.0.113.10` | responder `403`                 |
 | Esconder debug            | query `debug` existe            | responder `404`                 |
-| Forçar HTTPS-like path    | caminho começa com `/old`       | redirect `301` para a URL nova  |
+| Mover um caminho antigo   | caminho começa com `/old`       | redirect `301` para a URL nova  |
 | App interno vê outra rota | caminho começa com `/blog`      | rewrite para `/index.html`      |
 | Header de segurança       | (sem condição ou path `*`)      | definir `X-Frame-Options: DENY` |
-
-***
-
-## ✅ Checklist rápido
-
-1. Site com domínio personalizado no formato atual (CNAME) e plano Ruby+.
-2. Abra **Edge** no app.
-3. Prefira **Redirects** para “caminho A → URL B” simples.
-4. Use **Rules** quando precisar de condições (país, IP, header, método, query) ou ações na borda.
-5. Lembre: **redirects primeiro**, depois rules.
-6. Teste no domínio personalizado (não no subdomínio gratuito).
 
 ***
 
