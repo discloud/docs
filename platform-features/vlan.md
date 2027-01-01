@@ -75,21 +75,6 @@ HOSTNAME=mymongoserver
 
 The database overview already shows the host, port and URL of the **private connection**. That host only answers applications on the same cluster with the VLAN turned on. The URL formats are on [Databases](databases.md).
 {% endtab %}
-
-{% tab title="API" %}
-[`GET /v2/app/{appID}`](../api-and-sdks/api-overview/applications.md) returns the cluster and the VLAN state, whether the network is on or off:
-
-| Field         | Meaning                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| `clusterName` | Cluster of the app. The VLAN only talks inside the same cluster.                            |
-| `vlan`        | `true` if the private network is on for this application                                    |
-| `vlanName`    | Account network name, `{userID}_vlan`. Always returned, even when the VLAN is off.          |
-| `hostname`    | Name the other applications use to find this one. If empty, the default is `{appID}.local`. |
-
-`GET /v2/app/all` returns the same fields on every app in the list.
-
-To turn the VLAN on or off, use `PUT /v2/app/{appID}/vlan`.
-{% endtab %}
 {% endtabs %}
 
 {% hint style="warning" %}
