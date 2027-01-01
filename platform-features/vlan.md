@@ -75,21 +75,6 @@ HOSTNAME=mymongoserver
 
 A visão geral do banco já mostra o host, a porta e a URL da **conexão privada**. Esse host só responde para aplicações no mesmo cluster e com a VLAN ativada. Os formatos de URL estão em [Bancos de Dados](databases.md).
 {% endtab %}
-
-{% tab title="API" %}
-[`GET /v2/app/{appID}`](../api-and-sdks/api-overview/applications.md) devolve o cluster e o estado da VLAN, com a rede ligada ou desligada:
-
-| Campo         | Significado                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| `clusterName` | Cluster do app. A VLAN só conversa no mesmo cluster.                                              |
-| `vlan`        | `true` se a rede privada está ativa nesta aplicação                                               |
-| `vlanName`    | Nome da rede da conta, `{userID}_vlan`. Sempre devolvido, mesmo com a VLAN desligada.             |
-| `hostname`    | Nome pelo qual as outras aplicações encontram esta. Se estiver vazio, o padrão é `{appID}.local`. |
-
-`GET /v2/app/all` devolve os mesmos campos em cada app da lista.
-
-Para ligar ou desligar a VLAN, use `PUT /v2/app/{appID}/vlan`.
-{% endtab %}
 {% endtabs %}
 
 {% hint style="warning" %}
